@@ -1,0 +1,44 @@
+# AeroTea-Datasets
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Dataset images (large files — download via scripts)
+AeroTea-Multimodal/images/rgb/*.png
+AeroTea-Multimodal/images/depth/*.png
+PlantVillage/images/*.jpg
+PlantVillage/images/*.JPG
+PlantVillage/images/*.png
+PlantVillage/images/*/
+
+# TensorFlow datasets
+plantvillage/
+tensorflow_datasets/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Kaggle
+*.zip

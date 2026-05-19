@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00678",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 5.0,
+  "instruction": "Inspect tea canopy for Algal Leaf Spot at 5.0 m altitude.",
+  "observation": "Raised orange-red circular spots (3-5mm diameter) on upper leaf surfaces at 5.0m altitude.",
+  "reasoning": "Orange-red raised spots are diagnostic of Cephaleuros virescens (Algal Leaf Spot). Infection appears localised to current terrace level. Monitor for spread to adjacent terraces.",
+  "action_primitives": "hover; capture_high_res(frame_center); ascend to 2.0m; move_forward 1.0m",
+  "metadata": {
+    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}
