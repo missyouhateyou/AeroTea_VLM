@@ -11,63 +11,66 @@ This repository contains two datasets used to evaluate the AeroTea-VLM framework
 
 | Dataset | Type | Samples | Classes | Modality | Source |
 |---------|------|---------|---------|----------|--------|
-| [AeroTea-Multimodal](./AeroTea-Multimodal/) | Self-constructed | 4,420 | 8 | RGB-D + Altitude | UAV field collection |
+| [AeroTea-Multimodal](./AeroTea-Multimodal/) | Self-constructed | 9,591 | 8 | RGB + Depth | UAV + field collection |
 | [PlantVillage](./PlantVillage/) | Public benchmark | 54,303 | 38 (26 diseases) | RGB | Laboratory |
 
 ---
 
 ## Dataset 1: AeroTea-Multimodal
 
-A novel RGB-D dataset collected from terraced tea plantations for altitude-variant disease identification and embodied UAV action reasoning.
+A tea leaf disease detection dataset with RGB images and YOLO-format bounding box annotations, designed for object detection and disease classification in tea plantations.
 
 ### Key Statistics
 
 | Property | Value |
 |----------|-------|
-| Total image pairs | 4,420 (RGB + Depth) |
+| Total images | 9,591 (RGB) + 4,420 (Depth) |
 | Disease classes | 8 |
-| Flight altitudes | 1 m, 5 m (above canopy) |
-| Collection period | October 2024 – October 2025 |
-| Collection site | Liannan Yao Autonomous County, Qingyuan, Guangdong, China |
-| UAV platform | AmovLab F410 quadrotor |
-| Sensor | 1080p RGB-D (optical-flow ranging) |
-| Altitude accuracy | Centimetre-level |
-| Annotation types | Bounding boxes + Embodied CoA trajectories |
-| Train / Val / Test | 3,536 / 442 / 442 (80% / 10% / 10%) |
+| Image resolution | RGB 640×640, Depth 640×360 |
+| Format | JPG |
+| Annotation types | YOLO bounding boxes + COCO JSON + Embodied CoA trajectories |
+| Train / Val / Test | 7,260 / 784 / 1,547 |
 
 ### Disease Classes
 
 | # | Class | Scientific Name | Type |
 |---|-------|-----------------|------|
-| 0 | Tea Green Leafhopper | *Empoasca vitis* | Insect damage |
-| 1 | Anthracnose | *Colletotrichum camelliae* | Fungal |
-| 2 | Algal Leaf Spot | *Cephaleuros virescens* | Algal |
-| 3 | Blister Blight | *Exobasidium vexans* | Fungal |
-| 4 | Grey Blight | *Pestalotiopsis* spp. | Fungal |
-| 5 | Red Leaf Spot | *Phyllosticta* spp. | Fungal |
-| 6 | Sooty Mould | *Capnodium* spp. | Fungal |
-| 7 | Healthy Canopy | *Camellia sinensis* | — |
+| 0 | Black rot of tea | *Corticium invisum* | Fungal |
+| 1 | Brown blight of tea | *Colletotrichum gloeosporioides* | Fungal |
+| 2 | Leaf rust of tea | *Pucciniastrum theae* | Fungal |
+| 3 | Red Spider infested | *Oligonychus coffeae* | Mite damage |
+| 4 | Tea Mosquito bug infested | *Helopeltis theivora* | Insect damage |
+| 5 | Tea leaf (healthy) | *Camellia sinensis* | — |
+| 6 | White spot of tea | *Phyllosticta theae* | Fungal |
+| 7 | Disease (general) | — | — |
 
 ### Directory Structure
 
 ```
 AeroTea-Multimodal/
-├── metadata.csv                 # Full sample metadata
-├── load_dataset.py              # PyTorch dataset loader
-├── DATASET_CARD.md              # Detailed dataset documentation
+├── metadata_rgb.csv              # Full sample metadata
+├── load_dataset.py               # PyTorch dataset loader
+├── DATASET_CARD.md               # Detailed dataset documentation
 ├── images/
-│   ├── rgb/                     # RGB images (placeholders)
-│   └── depth/                   # Depth maps (placeholders)
+│   ├── rgb/
+│   │   ├── train/                # 7,260 images
+│   │   ├── val/                  # 784 images
+│   │   └── test/                 # 1,547 images
+│   └── depth/                    # 4,420 depth images
+├── labels/
+│   ├── train/                    # YOLO-format labels
+│   ├── val/
+│   └── test/
 ├── annotations/
-│   ├── train.json               # COCO-format training annotations
-│   ├── val.json                 # COCO-format validation annotations
-│   └── test.json                # COCO-format test annotations
+│   ├── train.json                # COCO-format annotations
+│   ├── val.json
+│   └── test.json
 ├── splits/
-│   ├── train.txt                # Training split image IDs
-│   ├── val.txt                  # Validation split image IDs
-│   └── test.txt                 # Test split image IDs
-└── trajectory_annotations/      # Embodied CoA annotations (test set)
-    └── ATD_xxxxx_traj.json      # <Observation, Reasoning, Action> format
+│   ├── train.txt                 # Split image filenames
+│   ├── val.txt
+│   └── test.txt
+└── trajectory_annotations/       # Embodied CoA annotations (test set)
+    └── ATD_xxxxx_traj.json       # <Observation, Reasoning, Action> format
 ```
 
 ### Quick Start
@@ -81,7 +84,9 @@ train_ds.summary()
 
 # Access a sample
 sample = train_ds[0]
-print(sample["image_id"], sample["class_name"], sample["altitude"])
+print(sample["filename"], sample["class_name"])
+print(sample["rgb"].shape)       # (H, W, 3)
+print(sample["bboxes"])          # YOLO format: [class_id, cx, cy, w, h]
 
 # Access COCO annotations
 ann = train_ds.get_annotations()
@@ -89,9 +94,10 @@ ann = train_ds.get_annotations()
 # Access Embodied CoA trajectory (test split only)
 test_ds = AeroTeaMultimodal(split="test")
 traj = test_ds.get_trajectory("ATD_00001")
-print(traj["observation"])
-print(traj["reasoning"])
-print(traj["action_primitives"])
+if traj:
+    print(traj["observation"])
+    print(traj["reasoning"])
+    print(traj["action_primitives"])
 ```
 
 ---

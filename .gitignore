@@ -20,9 +20,8 @@ build/
 Thumbs.db
 Desktop.ini
 
-# Dataset images (large files — download via scripts)
-AeroTea-Multimodal/images/rgb/*.png
-AeroTea-Multimodal/images/depth/*.png
+# Dataset images (generated locally)
+# AeroTea-Multimodal images are tracked in repo
 PlantVillage/images/*.jpg
 PlantVillage/images/*.JPG
 PlantVillage/images/*.png

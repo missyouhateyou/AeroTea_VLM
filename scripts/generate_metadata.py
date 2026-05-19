@@ -94,8 +94,8 @@ for i in range(TOTAL_SAMPLES):
         "altitude_nominal_m": alt_nominal,
         "altitude_measured_m": alt_measured,
         "bboxes": bboxes,
-        "rgb_filename": f"ATD_{i:05d}_rgb.png",
-        "depth_filename": f"ATD_{i:05d}_depth.png",
+        "rgb_filename": f"ATD_{i:05d}_rgb.jpg",
+        "depth_filename": f"ATD_{i:05d}_depth.jpg",
     })
 
 # ── Stratified split by (class, altitude) ──────────────────────────────────
