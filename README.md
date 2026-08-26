@@ -163,9 +163,3 @@ The AeroTea-Multimodal dataset was informed by the following public tea disease 
 - [Mendeley Real-Life Tea Leaf Disease](https://data.mendeley.com/datasets/rrff4vb35m/2) — 967 images, 5 classes
 - [Mendeley Low-Shot Tea Disease](https://data.mendeley.com/datasets/dbjyfkn6jr/1) — 120 images, DJI Phantom 4 Pro
 
-## License
-
-- **AeroTea-Multimodal**: Creative Commons Attribution 4.0 (CC BY 4.0)
-- **PlantVillage**: CC0 1.0 (Public Domain) — see original source
-- **Code**: MIT License
->>>>>>> a7dc2dbd8e697a4b1702f7c53e51bb515b1feed6
