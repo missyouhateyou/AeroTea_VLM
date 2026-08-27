@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00055",
+  "disease_class": "Grey_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the leaf for signs of Grey Blight at close range.",
+  "observation": "A tea leaf exhibits significant damage with a large, discolored patch indicative of Grey Blight, surrounded by healthy green foliage.",
+  "reasoning": "At 1 meter altitude, the high-resolution view allows detailed inspection of the disease symptoms, confirming the presence of Grey Blight and assessing its extent on the leaf.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_01275",
+  "disease_class": "Red_Leaf_Spot",
+  "altitude_m": 1.0,
+  "instruction": "Hover and inspect the leaves for signs of Red Leaf Spot.",
+  "observation": "The leaf in focus shows small reddish-brown spots, indicative of Red Leaf Spot disease. Surrounding leaves appear healthy but are closely inspected.",
+  "reasoning": "At 1 meter altitude, the drone provides a detailed view to identify early-stage Red Leaf Spot symptoms on individual leaves, ensuring accurate detection before they spread.",
+  "action_primitives": "hover; move_forward 0.5m; rotate_ccw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

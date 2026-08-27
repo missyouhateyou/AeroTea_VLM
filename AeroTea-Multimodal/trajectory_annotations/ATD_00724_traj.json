@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00724",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 5,
+  "instruction": "Hover and inspect the foliage for signs of Blister Blight.",
+  "observation": "The image shows blurred green leaves, likely indicating a focus on plant health. No clear signs of Blister Blight are visible at this altitude.",
+  "reasoning": "At 5 meters, the drone provides a broad overview of the茶园. The lack of clarity suggests the need to adjust altitude or focus for detailed inspection of potential Blister Blight symptoms.",
+  "action_primitives": "hover; move_forward; descend to 3.0m; rotate_cw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

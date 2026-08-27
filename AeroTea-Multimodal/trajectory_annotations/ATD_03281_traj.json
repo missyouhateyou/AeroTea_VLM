@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03281",
+  "disease_class": "Healthy_Canopy",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the canopy for signs of disease at a low altitude.",
+  "observation": "The leaf appears healthy with no visible signs of disease or damage. The surrounding canopy is lush and green, indicating a thriving environment.",
+  "reasoning": "At 1 meter altitude, the detailed inspection reveals no disease symptoms, confirming the canopy's health. This low altitude allows for precise observation of leaf conditions.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

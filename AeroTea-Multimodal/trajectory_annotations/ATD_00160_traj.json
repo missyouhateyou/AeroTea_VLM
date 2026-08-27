@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00160",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Hover and capture high-resolution images of the leaves.",
+  "observation": "The leaf exhibits visible signs of Blister Blight, characterized by small, raised lesions and discoloration on the surface.",
+  "reasoning": "At a low altitude of 1 meter, the drone can capture detailed imagery to accurately identify the symptoms of Blister Blight, which are more discernible at close range.",
+  "action_primitives": "hover; move_left; move_right; move_forward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

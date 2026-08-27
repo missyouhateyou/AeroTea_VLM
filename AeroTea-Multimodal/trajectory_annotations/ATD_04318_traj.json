@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_04318",
+  "disease_class": "Healthy_Canopy",
+  "altitude_m": 1.0,
+  "instruction": "Hover and capture high-resolution image of the leaf canopy.",
+  "observation": "A single vibrant green leaf is in sharp focus, with a healthy and uniform appearance. The surrounding canopy appears lush and free of visible disease symptoms.",
+  "reasoning": "At an altitude of 1 meter, the drone provides detailed imagery suitable for identifying subtle signs of disease. The leaf's healthy appearance suggests no immediate signs of infection or stress.",
+  "action_primitives": "hover; capture_high_res",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

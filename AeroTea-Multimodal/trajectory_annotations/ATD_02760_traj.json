@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_02760",
-  "disease_class": "Red_Leaf_Spot",
-  "altitude_m": 5.0,
-  "instruction": "Inspect tea canopy for Red Leaf Spot at 5.0 m altitude.",
-  "observation": "Reddish-purple irregular spots on mature leaves at 5.0m, concentrated on right side of frame.",
-  "reasoning": "Red-purple pigmentation and irregular lesion boundaries indicate Phyllosticta spp. (Red Leaf Spot). Affected area approximately 10% of canopy. Monitor and apply treatment if spreading.",
-  "action_primitives": "hover; capture_high_res(right_side); rotate_cw 20deg; move_right 0.4m",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 1.0,
+  "instruction": "Hover and inspect the leaf for signs of Tea Green Leafhopper infestation.",
+  "observation": "A close-up view reveals a tea leaf with visible damage, likely caused by Tea Green Leafhopper feeding activity, characterized by small holes and discoloration.",
+  "reasoning": "At an altitude of 1 meter, the drone can capture detailed imagery of the leaf surface to identify specific symptoms of Tea Green Leafhopper damage, such as stippling and discoloration.",
+  "action_primitives": "hover; rotate_cw 45deg; move_forward 0.5m",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

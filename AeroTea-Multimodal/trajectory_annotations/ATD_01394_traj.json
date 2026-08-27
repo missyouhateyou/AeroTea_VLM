@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_01394",
+  "disease_class": "Red_Leaf_Spot",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the plant for Red Leaf Spot at a low altitude.",
+  "observation": "The leaf exhibits distinct reddish-brown spots, indicative of Red Leaf Spot disease, with some discoloration and speckling visible.",
+  "reasoning": "At 1 meter altitude, the high-resolution view allows detailed inspection of the leaf surface for characteristic symptoms of Red Leaf Spot, ensuring accurate diagnosis.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

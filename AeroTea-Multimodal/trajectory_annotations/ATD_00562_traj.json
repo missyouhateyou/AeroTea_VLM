@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00562",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1,
+  "instruction": "Conduct a detailed inspection of the tea plants for signs of Blister Blight.",
+  "observation": "Close-range inspection reveals blister-like protrusions on the upper leaf surface, indicating possible Blister Blight infection.",
+  "reasoning": "Flying at 1 meter provides a detailed view of leaf texture, allowing the raised lesions of Blister Blight to be distinguished from other foliar diseases.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward; rotate_ccw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

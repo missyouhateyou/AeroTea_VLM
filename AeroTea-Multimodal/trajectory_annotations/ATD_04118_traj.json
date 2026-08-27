@@ -2,12 +2,12 @@
   "image_id": "ATD_04118",
   "disease_class": "Red_Leaf_Spot",
   "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Red Leaf Spot at 1.0 m altitude.",
-  "observation": "Reddish-purple irregular spots on mature leaves at 1.0m, concentrated on right side of frame.",
-  "reasoning": "Red-purple pigmentation and irregular lesion boundaries indicate Phyllosticta spp. (Red Leaf Spot). Affected area approximately 10% of canopy. Monitor and apply treatment if spreading.",
-  "action_primitives": "hover; capture_high_res(right_side); rotate_cw 20deg; move_right 0.4m",
+  "instruction": "Inspect the affected leaves for disease severity.",
+  "observation": "Leaves exhibit red spots and some damage, indicating possible Red Leaf Spot infection at this altitude.",
+  "reasoning": "At 1 meter, detailed inspection of leaf surface is feasible to assess disease impact and confirm Red Leaf Spot presence.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

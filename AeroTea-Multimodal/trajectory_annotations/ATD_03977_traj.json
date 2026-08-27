@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03977",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 1.0,
+  "instruction": "Hover and capture detailed imagery of the leaf.",
+  "observation": "The leaf exhibits multiple small, circular, yellowish-green spots indicative of Algal Leaf Spot disease.",
+  "reasoning": "At 1 meter altitude, the drone provides a close-up view necessary to accurately identify the small, distinct spots characteristic of Algal Leaf Spot.",
+  "action_primitives": "hover; rotate_cw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

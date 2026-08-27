@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_01051",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Hover and capture detailed images of affected leaves.",
+  "observation": "Leaves exhibit small, light-colored spots indicative of Blister Blight; the foliage appears generally healthy but localized damage is present.",
+  "reasoning": "At 1 meter altitude, the drone can capture high-resolution details necessary to identify and assess the extent of Blister Blight on individual leaves.",
+  "action_primitives": "hover; move_left; move_right",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

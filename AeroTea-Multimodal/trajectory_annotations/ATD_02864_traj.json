@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_02864",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the tea leaves for green leafhoppers at a low altitude.",
+  "observation": "Several small insects, likely green leafhoppers, are visible on the surface of the tea leaves, indicating potential pest infestation.",
+  "reasoning": "At 1 meter altitude, the inspection allows for detailed observation of small pests like green leafhoppers on the leaves, which are critical for early detection and management.",
+  "action_primitives": "hover; move_forward; rotate_ccw 45deg; move_left; rotate_cw 30deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

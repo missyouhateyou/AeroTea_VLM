@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_03982",
-  "disease_class": "Healthy_Canopy",
+  "disease_class": "Grey_Blight",
   "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Healthy Canopy at 1.0 m altitude.",
-  "observation": "Uniform green canopy with no visible disease symptoms at 1.0m. Leaf texture and colour within normal parameters.",
-  "reasoning": "No disease indicators detected. Canopy density and colour suggest adequate nutrient levels and irrigation. Continue routine monitoring on next scheduled flight.",
-  "action_primitives": "hover; continue_mission; move_forward 2.0m",
+  "instruction": "Hover and capture detailed images of the affected leaf.",
+  "observation": "The leaf exhibits significant grey blight symptoms, including large white patches and dark spots, indicating severe fungal infection.",
+  "reasoning": "At 1 meter altitude, the high-resolution imagery allows for precise identification of disease severity and spread, crucial for targeted treatment planning.",
+  "action_primitives": "hover; move_left; rotate_ccw 15deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

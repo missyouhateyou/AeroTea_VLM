@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03940",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plantation at 5 meters altitude.",
+  "observation": "Blurred image showing dense green foliage with potential signs of algal leaf spot; further zoom and closer inspection required for confirmation.",
+  "reasoning": "At 5 meters, the resolution is insufficient to identify specific disease symptoms. Descending or moving closer is necessary to gather more detailed visual data for accurate diagnosis.",
+  "action_primitives": "descend to 3.0m; hover; move_forward; rotate_cw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

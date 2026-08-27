@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_01380",
+  "disease_class": "Red_Leaf_Spot",
+  "altitude_m": 5,
+  "instruction": "Hover and inspect the foliage for signs of Red Leaf Spot at 5 meters altitude.",
+  "observation": "Blurred green foliage is visible; potential red spots on leaves are suspected but not clearly discernible due to focus issues.",
+  "reasoning": "At 5 meters, the drone is positioned to survey a broad area for Red Leaf Spot. The blur suggests either motion or focus challenges, requiring cautious inspection.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_left; rotate_ccw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

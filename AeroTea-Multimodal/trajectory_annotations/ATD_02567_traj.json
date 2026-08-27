@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_02567",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 5,
+  "instruction": "Conduct a systematic survey of the tea plantation at 5 meters altitude to detect Tea Green Leafhoppers.",
+  "observation": "Blurred aerial view of dense tea foliage; potential presence of Tea Green Leafhoppers indicated by subtle leaf discoloration and insect activity.",
+  "reasoning": "At 5 meters, the drone can capture detailed imagery of the tea canopy while maintaining sufficient coverage. This altitude is optimal for identifying small pests like Tea Green Leafhoppers without excessive noise from lower vegetation.",
+  "action_primitives": "takeoff; ascend to 5.0m; hover; move_forward; move_right; rotate_cw 45deg; move_backward; move_left",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

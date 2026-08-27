@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_02317",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plantation for signs of Tea Green Leafhopper infestation.",
+  "observation": "Blurred foliage suggests potential presence of pests; specific leaf damage or insect activity is not clearly visible at this altitude.",
+  "reasoning": "At 5 meters, the drone provides a broad overview but lacks detail for precise pest identification. Further descent may be required to confirm infestation.",
+  "action_primitives": "hover; move_forward; descend to 3.0m; rotate_cw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

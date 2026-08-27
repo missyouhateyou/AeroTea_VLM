@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00559",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the leaf for signs of Blister Blight.",
+  "observation": "The leaf exhibits multiple light brown and grayish spots, indicative of Blister Blight disease.",
+  "reasoning": "At 1 meter altitude, the detailed inspection allows for clear observation of the leaf's surface features, confirming the presence of Blister Blight.",
+  "action_primitives": "hover; move_forward 0.5m; rotate_cw 45deg; descend to 1.0m",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

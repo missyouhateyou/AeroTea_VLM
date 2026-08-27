@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_04307",
+  "disease_class": "Healthy_Canopy",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the tea canopy for health indicators.",
+  "observation": "The tea leaves appear vibrant green with no visible signs of disease or pest damage at this altitude.",
+  "reasoning": "At 1 meter, the drone captures detailed leaf textures and coloration, confirming a healthy canopy without apparent disease symptoms.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_04006",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 5,
+  "instruction": "Hover and scan the foliage for signs of Blister Blight.",
+  "observation": "Blurred green leaves with possible white spots indicative of Blister Blight; further inspection required to confirm disease presence.",
+  "reasoning": "At 5 meters altitude, the resolution is insufficient to definitively identify Blister Blight; hovering allows for detailed scanning to assess leaf health.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg; move_backward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

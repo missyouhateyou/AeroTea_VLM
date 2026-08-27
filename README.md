@@ -1,165 +1,218 @@
+<div align="center">
 
-# AeroTea_VLM
+# AeroTea-VLM
 
-# AeroTea-Datasets
+### A UAV-Assisted Multimodal Visual Language Model for Intelligent Disease and Pest Management in Terraced Tea Plantations
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+**Ziyuan Liu**¹ · **Xue Li**¹\* · **Yunling Zeng**¹ · **Xingzhi Zou**² · **Xuanrong Zhang**¹
 
-Companion dataset repository for the paper:
+¹ *College of Computer Engineering, Guangzhou City University of Technology, Guangzhou, China*<br>
+² *School of Computer Science & Technology, Beijing Jiaotong University, Beijing, China*
 
-> **AeroTea-VLM: A UAV-Assisted Multimodal Visual Language Model for Intelligent Disease and Pest Management in Terraced Tea Plantations**
+[Paper (under review)](#citation) · [Dataset](#aerotea-multimodal-dataset) · [Results](#main-results) · [License](#license)
 
-This repository contains two datasets used to evaluate the AeroTea-VLM framework:
-
-| Dataset | Type | Samples | Classes | Modality | Source |
-|---------|------|---------|---------|----------|--------|
-| [AeroTea-Multimodal](./AeroTea-Multimodal/) | Self-constructed | 9,591 | 8 | RGB + Depth | UAV + field collection |
-| [PlantVillage](./PlantVillage/) | Public benchmark | 54,303 | 38 (26 diseases) | RGB | Laboratory |
+</div>
 
 ---
 
-## Dataset 1: AeroTea-Multimodal
+## ✨ Highlights
 
-A tea leaf disease detection dataset with RGB images and YOLO-format bounding box annotations, designed for object detection and disease classification in tea plantations.
+- **"Heavy perception, light control"** paradigm for UAV-based disease inspection: heavy computation on altitude-aware perception, lightweight text-only action planning.
+- **Alt-PE (Altitude-Aware Position Encoding)** injects real-time flight altitude into visual tokenization, enabling **scale-invariant perception** across the 1 m–5 m flight band over terraced tea plantations.
+- **CATA (Cross-Altitude Topological Attention)** modulates self-attention with a depth-derived topological penalty matrix, suppressing **visual aliasing** between repetitive terrace levels.
+- **Embodied Chain-of-Action (CoA)** replaces autoregressive image generation with a structured text `<Observation, Reasoning, Action>` flow mapped to discrete UAV flight primitives: **385 ms end-to-end latency** (−86.5%) with **14.2 GB** peak GPU memory.
+- Built on **Qwen3-VL** with **LoRA** fine-tuning (<1% trainable parameters, single RTX 4090).
 
-### Key Statistics
 
-| Property | Value |
-|----------|-------|
-| Total images | 9,591 (RGB) + 4,420 (Depth) |
-| Disease classes | 8 |
-| Image resolution | RGB 640×640, Depth 640×360 |
-| Format | JPG |
-| Annotation types | YOLO bounding boxes + COCO JSON + Embodied CoA trajectories |
-| Train / Val / Test | 7,260 / 784 / 1,547 |
+## 📄 Abstract
 
-### Disease Classes
+Current vision-language models (VLMs) used in UAV agricultural inspection encounter challenges due to scale distortion at varying flight altitudes and significant latencies from visual action planning. We present **AeroTea-VLM**, which addresses these issues by introducing a unique paradigm of "heavy perception, light control." To ensure scale-invariant perception in 3D terraced environments, we propose **Altitude-Aware Position Encoding (Alt-PE)** and **Cross-Altitude Topological Attention (CATA)**, which integrate real-time altimeter and depth data to mitigate feature aliasing. For drone navigation, our **Embodied Chain-of-Action (CoA)** module eliminates slow autoregressive image generation by directly outputting text commands, reducing end-to-end latency by 86.5% (to 385 ms) while maintaining peak GPU memory usage at 14.2 GB. Evaluation on the newly collected AeroTea-Multimodal RGB-D dataset demonstrates that AeroTea-VLM achieves **88.5% accuracy** in disease identification and an **84.2% success rate** in reasoning tasks, surpassing current baselines.
 
-| # | Class | Scientific Name | Type |
-|---|-------|-----------------|------|
-| 0 | Black rot of tea | *Corticium invisum* | Fungal |
-| 1 | Brown blight of tea | *Colletotrichum gloeosporioides* | Fungal |
-| 2 | Leaf rust of tea | *Pucciniastrum theae* | Fungal |
-| 3 | Red Spider infested | *Oligonychus coffeae* | Mite damage |
-| 4 | Tea Mosquito bug infested | *Helopeltis theivora* | Insect damage |
-| 5 | Tea leaf (healthy) | *Camellia sinensis* | — |
-| 6 | White spot of tea | *Phyllosticta theae* | Fungal |
-| 7 | Disease (general) | — | — |
+## 🧩 Method
+
+AeroTea-VLM consists of a terrain-aware perception stack and a lightweight control stack:
+
+| Module | Role |
+| --- | --- |
+| **Alt-PE** | Injects the drone's real-time flight altitude *h* into the patch-tokenization phase via sinusoidal position mapping and broadcasting, so the encoder correlates apparent lesion size with physical altitude. |
+| **CATA** | Adds a topological penalty matrix `M_topo(i,j) = −(d_i − d_j)² / τ²` (pooled from the depth map) to the self-attention logits, constraining feature aggregation to the same terrace level. |
+| **Embodied CoA** | Generates a templated `<Observation, Reasoning, Action>` text sequence mapped to a library of 12 discrete UAV action primitives, decoupling semantic reasoning from low-level control. |
+
+## 📊 Main Results
+
+**Altitude-variant disease identification & action reasoning** (AeroTea-Multimodal test set):
+
+| Model | Disease Acc. @1 m | Disease Acc. @5 m | Reasoning Success Rate (%) | Safety Score (1–10) |
+| --- | --- | --- | --- | --- |
+| LLaVA-v1.6 | 68.1 | 41.2 | 18.4 | 4.1 |
+| PaliGemma | 76.2 | 44.8 | 14.5 | 3.8 |
+| Agile-Autonomy | – | – | 62.4 | 7.4 |
+| DeepSeek-VL | 77.8 | 47.5 | 48.6 | 5.8 |
+| Qwen3-VL | 78.5 | 48.3 | 52.8 | 6.2 |
+| OpenVLA | 65.4 | 38.5 | 76.5 | 8.0 |
+| **AeroTea-VLM (Ours)** | **88.5** | **63.2** | **84.2** | **9.2** |
+
+**Cross-domain classification** (PlantVillage, 80/20 split):
+
+| Model | Acc. (%) | Precision (%) | Recall (%) | F1 (%) |
+| --- | --- | --- | --- | --- |
+| LLaVA-v1.6 | 74.3 | 71.9 | 69.7 | 70.8 |
+| PaliGemma | 81.6 | 79.8 | 78.2 | 79.0 |
+| DeepSeek-VL | 83.1 | 81.3 | 80.1 | 80.7 |
+| Qwen3-VL | 84.7 | 83.1 | 81.9 | 82.5 |
+| OpenVLA | 71.8 | 69.2 | 65.9 | 67.5 |
+| **AeroTea-VLM (Ours)** | **86.9** | **85.7** | **84.9** | **85.3** |
+
+**Ablation study** (contribution of each module):
+
+| Variant | Disease Acc. @1 m | Disease Acc. @5 m | Reasoning Success Rate (%) | Safety Score (1–10) |
+| --- | --- | --- | --- | --- |
+| w/o Alt-PE | 87.1 | 48.4 | 76.5 | 8.8 |
+| w/o CATA | 88.3 | 62.8 | 61.2 | 6.1 |
+| w/o CoA | 88.6 | 63.0 | 38.4 | 5.2 |
+| **AeroTea-VLM (Full)** | **88.5** | **63.2** | **84.2** | **9.2** |
+
+**Computational efficiency** (distributed deployment, RTX 4090):
+
+| Reasoning Paradigm | Peak Server VRAM (GB) | Latency (ms) |
+| --- | --- | --- |
+| Visual CoT (image generation) | 28.5 | 2,850 |
+| **AeroTea-VLM (text CoA, ours)** | **14.2** | **385** |
+
+## 📦 AeroTea-Multimodal Dataset
+
+A UAV-collected **RGB-D** dataset for disease/pest identification and vision-language-guided flight reasoning in **terraced tea plantations**, designed for altitude-variant perception and embodied action planning.
+
+### Overview
+
+- **4,420 high-resolution RGB-D image pairs** across **8 disease/condition categories**
+- Collected in the tea gardens of **Liannan Yao Autonomous County** (Guangdong, China) from **October 2024 to October 2025**, covering both spring and autumn harvests (diverse lighting and canopy densities)
+- Platform: **AmovLab F410 quadrotor UAV** with a 1080p RGB-D sensor, flying at **1 m and 5 m above the nearest canopy surface**
+- Motion-blurred and over-/under-exposed frames were discarded during curation
+- Every sample includes: RGB image, depth map, bounding-box annotations, nominal flight altitude, and an Embodied Chain-of-Action trajectory annotation
+
+## Data Split
+
+The dataset is divided using **stratified sampling** (80% / 10% / 10%) to preserve the distribution of both disease categories and flight altitudes across all splits:
+
+| Split | Samples |
+|-------|---------|
+| Train | 3,536 |
+| Val   | 442   |
+| Test  | 442   |
+| **Total** | **4,420** |
+
+### Disease Categories
+
+The dataset covers 8 disease and condition categories representative of real-world terraced tea plantations:
+
+| ID | Class | Description |
+|----|-------|-------------|
+| 0 | Grey Blight | *Pestalotiopsis* spp. fungal infection |
+| 1 | Anthracnose | *Colletotrichum* spp. fungal leaf spot |
+| 2 | Blister Blight | *Exobasidium vexans* fungal blister disease |
+| 3 | Red Leaf Spot | Fungal red leaf spot disease |
+| 4 | Tea Green Leafhopper | *Empoasca onukii* leafhopper feeding damage |
+| 5 | Healthy Canopy | Healthy tea leaves (*Camellia sinensis*) |
+| 6 | Algal Leaf Spot | *Cephaleuros virescens* algal infection |
+| 7 | Sooty Mould | Fungal sooty mould on leaf surface |
+
 
 ### Directory Structure
 
 ```
-AeroTea-Multimodal/
-├── metadata_rgb.csv              # Full sample metadata
-├── load_dataset.py               # PyTorch dataset loader
-├── DATASET_CARD.md               # Detailed dataset documentation
-├── images/
-│   ├── rgb/
-│   │   ├── train/                # 7,260 images
-│   │   ├── val/                  # 784 images
-│   │   └── test/                 # 1,547 images
-│   └── depth/                    # 4,420 depth images
-├── labels/
-│   ├── train/                    # YOLO-format labels
-│   ├── val/
-│   └── test/
-├── annotations/
-│   ├── train.json                # COCO-format annotations
-│   ├── val.json
-│   └── test.json
-├── splits/
-│   ├── train.txt                 # Split image filenames
-│   ├── val.txt
-│   └── test.txt
-└── trajectory_annotations/       # Embodied CoA annotations (test set)
-    └── ATD_xxxxx_traj.json       # <Observation, Reasoning, Action> format
+├── README.md
+└── AeroTea-Multimodal/
+    ├── annotations/
+    │   ├── train.json                # COCO-style annotations (train split)
+    │   ├── val.json
+    │   └── test.json
+    ├── images/
+    │   ├── rgb/{train,val,test}/     # ATD_xxxxx_rgb.jpg   — 640×640×3 JPEG
+    │   └── depth/{train,val,test}/   # ATD_xxxxx_depth.jpg — 640×360×1 JPEG
+    ├── labels/{train,val,test}/      # YOLO-format boxes, ATD_xxxxx_rgb.txt
+    ├── metadata.csv                  # per-sample metadata (class, altitude, filenames)
+    ├── splits/{train,val,test}.txt   # sample IDs per split
+    └── trajectory_annotations/       # ATD_xxxxx_traj.json — CoA annotations
 ```
+
+### Annotation Formats
+
+**1. COCO-style JSON** (`annotations/*.json`) — `info` block (dataset version, license, class list), `categories`, `images` (`id`, `file_name`, `width`, `height`), and `annotations` with absolute-pixel boxes:
+
+```json
+{ "id": 1, "image_id": 1, "category_id": 0,
+  "bbox": [269.6, 265.2, 112.0, 102.8], "area": 11513.6, "iscrowd": 0 }
+```
+
+**2. YOLO-format labels** (`labels/*/ATD_xxxxx_rgb.txt`) — one row per box, normalized to 0–1:
+
+```
+<class_id> <x_center> <y_center> <width> <height>
+```
+
+**3. `metadata.csv`** — one row per sample with columns:
+`image_id, split, disease_class, class_id, altitude_nominal_m, rgb_filename, depth_filename, num_bboxes`
+
+**4. `splits/*.txt`** — plain lists of sample IDs per split.
+
+**5. Trajectory annotations** (`trajectory_annotations/ATD_xxxxx_traj.json`) — Embodied Chain-of-Action triples for the flight-reasoning task:
+
+```json
+{
+  "image_id": "ATD_00001",
+  "disease_class": "Grey_Blight",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plants for signs of Grey Blight.",
+  "observation": "...",
+  "reasoning": "...",
+  "action_primitives": "hover; move_forward; descend to 3.0m; rotate_cw 45deg",
+  "metadata": { "annotator": "Gemini 3 Pro expert model distillation pipeline", ... }
+}
+```
+
+The action primitive library contains 12 commands: `ascend, descend, hover, move_forward, move_backward, move_left, move_right, rotate_cw, rotate_ccw, land, takeoff, return_to_launch`.
 
 ### Quick Start
 
 ```python
-from load_dataset import AeroTeaMultimodal
+import json, csv
 
-# Load training split
-train_ds = AeroTeaMultimodal(split="train")
-train_ds.summary()
+BASE = "AeroTea-Multimodal"
 
-# Access a sample
-sample = train_ds[0]
-print(sample["filename"], sample["class_name"])
-print(sample["rgb"].shape)       # (H, W, 3)
-print(sample["bboxes"])          # YOLO format: [class_id, cx, cy, w, h]
+# COCO-style boxes
+with open(f"{BASE}/annotations/train.json") as f:
+    coco = json.load(f)
+print(coco["info"]["classes"], len(coco["images"]), len(coco["annotations"]))
 
-# Access COCO annotations
-ann = train_ds.get_annotations()
+# Per-sample metadata (class + altitude)
+with open(f"{BASE}/metadata.csv") as f:
+    rows = list(csv.DictReader(f))
+print(rows[0])
 
-# Access Embodied CoA trajectory (test split only)
-test_ds = AeroTeaMultimodal(split="test")
-traj = test_ds.get_trajectory("ATD_00001")
-if traj:
-    print(traj["observation"])
-    print(traj["reasoning"])
-    print(traj["action_primitives"])
+# Chain-of-Action trajectory
+with open(f"{BASE}/trajectory_annotations/ATD_00001_traj.json") as f:
+    traj = json.load(f)
+print(traj["instruction"], "->", traj["action_primitives"])
 ```
 
----
+## 🔗 External Benchmark: PlantVillage
 
-## Dataset 2: PlantVillage
+The paper additionally evaluates the disease-classification head on the public **PlantVillage** dataset: 54,000+ leaf images across 26 disease classes of 14 crop species, captured under controlled laboratory conditions at a constant camera distance. It is used with an 80/20 train/test split to verify that Alt-PE and CATA do not degrade performance when altitude is fixed.
 
-Public benchmark dataset used for cross-domain evaluation (Table 2 in the paper).
+PlantVillage is **not included in this repository**. Download it from one of the following sources (links verified 2026-08):
 
-### Key Statistics
+| Source | Link | Note |
+| --- | --- | --- |
+| Mendeley Data (official) | https://data.mendeley.com/datasets/tywbtsjrjv/1 | DOI: `10.17632/tywbtsjrjv.1` |
+| GitHub | https://github.com/spMohanty/PlantVillage-Dataset | Official companion repository |
+| Kaggle mirror | https://www.kaggle.com/datasets/emmarex/plantdisease | Re-packaged from the GitHub source (~340 MB) |
 
-| Property | Value |
-|----------|-------|
-| Total images | 54,303 |
-| Crop species | 14 |
-| Disease classes | 26 (+ 12 healthy) |
-| Collection setting | Laboratory, uniform background |
-| Camera distance | Fixed |
-| License | CC0 1.0 (Public Domain) |
-| Train / Test | 80% / 20% |
 
-### Download
+## 📜 License
 
-```bash
-# Option 1: TensorFlow Datasets (recommended)
-python PlantVillage/download_plantvillage.py --method tfds
+The AeroTea-Multimodal dataset is released under the **CC BY 4.0** license.
 
-# Option 2: KaggleHub
-python PlantVillage/download_plantvillage.py --method kaggle
-```
+## 🙏 Acknowledgments
 
----
-
-## Citation
-
-If you use these datasets in your research, please cite:
-
-```bibtex
-@article{aerotea-vlm-2025,
-  title={AeroTea-VLM: A UAV-Assisted Multimodal Visual Language Model for
-         Intelligent Disease and Pest Management in Terraced Tea Plantations},
-  author={Anonymous},
-  journal={Under review},
-  year={2025}
-}
-
-@article{hughes2015open,
-  title={An open access repository of images on plant health to enable the
-         development of mobile disease diagnostics},
-  author={Hughes, David P and Salath{\'e}, Marcel},
-  journal={arXiv preprint arXiv:1511.08060},
-  year={2015}
-}
-```
-
-## Related Real-World Datasets
-
-The AeroTea-Multimodal dataset was informed by the following public tea disease datasets:
-
-- [Kaggle Tea Leaf Disease](https://www.kaggle.com/datasets/saikatdatta1994/tea-leaf-disease) — 5,867 UAV images, 6 classes
-- [Mendeley Real-Life Tea Leaf Disease](https://data.mendeley.com/datasets/rrff4vb35m/2) — 967 images, 5 classes
-- [Mendeley Low-Shot Tea Disease](https://data.mendeley.com/datasets/dbjyfkn6jr/1) — 120 images, DJI Phantom 4 Pro
-
+This work was supported by the Guangdong Provincial Science and Technology Innovation Strategy Special Fund (University Students' Science and Technology Innovation Cultivation Program), Grant No. **pdjh2025bk304**.

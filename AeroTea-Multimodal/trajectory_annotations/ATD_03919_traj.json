@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03919",
+  "disease_class": "Healthy_Canopy",
+  "altitude_m": 1.0,
+  "instruction": "Hover and inspect the canopy at a low altitude.",
+  "observation": "The leaf appears healthy with no visible signs of disease or damage. The surrounding canopy is lush and green, indicating a thriving tea plantation.",
+  "reasoning": "At 1 meter altitude, the fine details of the leaf surface and potential early-stage disease symptoms can be clearly observed. The absence of disease suggests optimal plant health and effective pest management.",
+  "action_primitives": "hover; rotate_cw 45deg; move_forward; rotate_ccw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

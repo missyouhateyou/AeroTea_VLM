@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_01271",
+  "disease_class": "Red_Leaf_Spot",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plantation at a consistent altitude.",
+  "observation": "Blurred green foliage is visible, indicating the presence of tea plants. The lack of sharpness suggests the need for closer inspection to identify potential Red Leaf Spot symptoms.",
+  "reasoning": "At 5 meters, the drone provides a broad overview of the plantation. However, the blurriness implies that finer details, such as early signs of Red Leaf Spot, may not be discernible. A closer inspection at a lower altitude is recommended for accurate diagnosis.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

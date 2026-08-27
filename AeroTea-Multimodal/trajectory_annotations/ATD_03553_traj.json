@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03553",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 5,
+  "instruction": "Hover and inspect the foliage for signs of Blister Blight.",
+  "observation": "The image shows blurred green foliage with potential white spots indicative of Blister Blight. The leaves appear to have irregular patches, possibly affected by the disease.",
+  "reasoning": "At an altitude of 5 meters, the drone can capture a broad view of the茶园's canopy. The observed white spots on the leaves suggest the presence of Blister Blight, which typically manifests as small, raised lesions on the leaf surface.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

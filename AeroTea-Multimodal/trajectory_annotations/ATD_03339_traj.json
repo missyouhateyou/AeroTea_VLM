@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03339",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 5,
+  "instruction": "Hover and inspect the leaf for signs of algal leaf spot.",
+  "observation": "Blurred image shows a leaf with potential algal leaf spot; further inspection required to confirm disease presence.",
+  "reasoning": "At 5 meters altitude, the image is too blurry to confirm disease presence; hovering allows for closer inspection to verify algal leaf spot.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

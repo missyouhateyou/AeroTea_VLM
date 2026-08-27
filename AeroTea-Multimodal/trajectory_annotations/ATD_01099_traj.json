@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_01099",
+  "disease_class": "Red_Leaf_Spot",
+  "altitude_m": 5,
+  "instruction": "Hover and inspect the foliage for signs of Red Leaf Spot.",
+  "observation": "Blurred green foliage is visible; potential signs of Red Leaf Spot may be present but require closer inspection at a lower altitude.",
+  "reasoning": "At 5 meters, the resolution is insufficient to clearly identify Red Leaf Spot. Descending will allow for more detailed observation of leaf surfaces.",
+  "action_primitives": "hover; descend to 2.0m; move_forward; rotate_cw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

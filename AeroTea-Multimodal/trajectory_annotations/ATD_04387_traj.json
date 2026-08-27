@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_04387",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 1.0,
+  "instruction": "Hover and capture high-resolution image of affected leaf",
+  "observation": "Leaf exhibits numerous small, white, powdery spots indicative of algal leaf spot disease.",
+  "reasoning": "At 1 meter altitude, the drone provides optimal resolution to identify and document the fine details of the algal leaf spot symptoms on the foliage.",
+  "action_primitives": "hover; move_left; rotate_ccw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_03167",
-  "disease_class": "Red_Leaf_Spot",
+  "disease_class": "Healthy_Canopy",
   "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Red Leaf Spot at 1.0 m altitude.",
-  "observation": "Reddish-purple irregular spots on mature leaves at 1.0m, concentrated on right side of frame.",
-  "reasoning": "Red-purple pigmentation and irregular lesion boundaries indicate Phyllosticta spp. (Red Leaf Spot). Affected area approximately 10% of canopy. Monitor and apply treatment if spreading.",
-  "action_primitives": "hover; capture_high_res(right_side); rotate_cw 20deg; move_right 0.4m",
+  "instruction": "Inspect the tea canopy for health indicators.",
+  "observation": "The leaf appears vibrant green with no visible signs of disease or damage, indicating a healthy canopy at this altitude.",
+  "reasoning": "At 1 meter, the drone can capture detailed images of individual leaves to assess their health, confirming the absence of disease symptoms.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

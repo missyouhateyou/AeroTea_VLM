@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_00798",
-  "disease_class": "Algal_Leaf_Spot",
-  "altitude_m": 5.0,
-  "instruction": "Inspect tea canopy for Algal Leaf Spot at 5.0 m altitude.",
-  "observation": "Raised orange-red circular spots (3-5mm diameter) on upper leaf surfaces at 5.0m altitude.",
-  "reasoning": "Orange-red raised spots are diagnostic of Cephaleuros virescens (Algal Leaf Spot). Infection appears localised to current terrace level. Monitor for spread to adjacent terraces.",
-  "action_primitives": "hover; capture_high_res(frame_center); ascend to 2.0m; move_forward 1.0m",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plants for signs of Blister Blight.",
+  "observation": "The image shows a blurred view of tea plants with potential signs of leaf discoloration and deformities indicative of Blister Blight.",
+  "reasoning": "At an altitude of 5 meters, the drone can capture a broad overview of the茶园 while still being close enough to identify early symptoms of Blister Blight on the leaves.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward; rotate_ccw 45deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

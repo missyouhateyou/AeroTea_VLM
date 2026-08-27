@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_03361",
-  "disease_class": "Healthy_Canopy",
-  "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Healthy Canopy at 1.0 m altitude.",
-  "observation": "Uniform green canopy with no visible disease symptoms at 1.0m. Leaf texture and colour within normal parameters.",
-  "reasoning": "No disease indicators detected. Canopy density and colour suggest adequate nutrient levels and irrigation. Continue routine monitoring on next scheduled flight.",
-  "action_primitives": "hover; continue_mission; move_forward 2.0m",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 5,
+  "instruction": "Hover and inspect the leaf for signs of Algal Leaf Spot.",
+  "observation": "Blurred image shows a leaf with potential Algal Leaf Spot; further inspection required to confirm disease presence.",
+  "reasoning": "At 5 meters, the drone provides a broad overview; however, the blur suggests need for closer inspection or repositioning to confirm disease presence.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; descend to 2.0m",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

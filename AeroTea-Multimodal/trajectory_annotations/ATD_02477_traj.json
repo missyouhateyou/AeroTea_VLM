@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_02477",
-  "disease_class": "Anthracnose",
-  "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Anthracnose at 1.0 m altitude.",
-  "observation": "Brown necrotic lesions with concentric rings on mature leaves at 1.0m altitude in lower-left region.",
-  "reasoning": "Concentric ring pattern with brown margins matches Colletotrichum camelliae (Anthracnose). Lesion density suggests moderate infestation. Recommend copper-based fungicide treatment.",
-  "action_primitives": "hover; capture_high_res(lower_left); rotate_cw 15deg; move_right 0.3m",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plantation for signs of Tea Green Leafhopper infestation.",
+  "observation": "Blurred foliage suggests potential presence of pests; specific leaf damage or insect activity not clearly visible at this altitude.",
+  "reasoning": "At 5 meters, the resolution may be insufficient to identify small pests like Tea Green Leafhoppers. Lowering altitude could improve detection accuracy.",
+  "action_primitives": "hover; move_forward; descend to 3m; hover",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

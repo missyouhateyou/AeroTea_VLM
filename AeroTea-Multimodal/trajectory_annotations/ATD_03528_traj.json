@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03528",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 1.0,
+  "instruction": "Hover and capture detailed images of affected leaves.",
+  "observation": "Leaves exhibit greenish-yellow spots indicative of algal leaf spot; some leaves show signs of damage or discoloration.",
+  "reasoning": "At 1 meter altitude, the drone can capture high-resolution images to accurately identify and assess the extent of algal leaf spot on the foliage.",
+  "action_primitives": "hover; rotate_cw 45deg; move_forward; rotate_ccw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

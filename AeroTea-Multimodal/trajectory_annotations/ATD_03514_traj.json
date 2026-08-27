@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_03514",
-  "disease_class": "Blister_Blight",
-  "altitude_m": 5.0,
-  "instruction": "Inspect tea canopy for Blister Blight at 5.0 m altitude.",
-  "observation": "Translucent water-soaked blisters on underside of young leaves at 5.0m. Multiple blisters in central frame.",
-  "reasoning": "Water-soaked blisters match Exobasidium vexans (Blister Blight). Active infection detected. Immediate treatment required as disease spreads rapidly under humid conditions.",
-  "action_primitives": "hover; capture_high_res(frame_center); descend to 1.0m; rotate_cw 30deg",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the leaves for signs of Algal Leaf Spot at close range.",
+  "observation": "The leaf surface shows small, scattered white spots indicative of Algal Leaf Spot. The leaf edges appear slightly curled and damaged.",
+  "reasoning": "At 1 meter altitude, the drone can capture detailed images of the leaf surface to identify small spots characteristic of Algal Leaf Spot. The close proximity allows for precise observation of disease symptoms.",
+  "action_primitives": "hover; move_forward 0.5m; rotate_ccw 15deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

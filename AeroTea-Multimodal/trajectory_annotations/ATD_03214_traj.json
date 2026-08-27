@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_03214",
-  "disease_class": "Anthracnose",
+  "disease_class": "Healthy_Canopy",
   "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Anthracnose at 1.0 m altitude.",
-  "observation": "Brown necrotic lesions with concentric rings on mature leaves at 1.0m altitude in lower-left region.",
-  "reasoning": "Concentric ring pattern with brown margins matches Colletotrichum camelliae (Anthracnose). Lesion density suggests moderate infestation. Recommend copper-based fungicide treatment.",
-  "action_primitives": "hover; capture_high_res(lower_left); rotate_cw 15deg; move_right 0.3m",
+  "instruction": "Hover and inspect the canopy at a low altitude.",
+  "observation": "The leaves appear vibrant green with no visible signs of disease or damage. The canopy is dense and healthy, indicating optimal growth conditions.",
+  "reasoning": "At 1 meter altitude, the high-resolution view allows for detailed inspection of leaf health. The absence of disease symptoms confirms the canopy's vitality, supporting continued monitoring at this level.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg; rotate_ccw 15deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

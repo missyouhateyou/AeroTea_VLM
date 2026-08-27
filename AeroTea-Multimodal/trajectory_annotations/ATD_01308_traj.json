@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_01308",
-  "disease_class": "Anthracnose",
-  "altitude_m": 5.0,
-  "instruction": "Inspect tea canopy for Anthracnose at 5.0 m altitude.",
-  "observation": "Brown necrotic lesions with concentric rings on mature leaves at 5.0m altitude in lower-left region.",
-  "reasoning": "Concentric ring pattern with brown margins matches Colletotrichum camelliae (Anthracnose). Lesion density suggests moderate infestation. Recommend copper-based fungicide treatment.",
-  "action_primitives": "hover; capture_high_res(lower_left); rotate_cw 15deg; move_right 0.3m",
+  "disease_class": "Red_Leaf_Spot",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the leaf for signs of Red Leaf Spot disease.",
+  "observation": "The leaf exhibits small red spots, indicative of Red Leaf Spot disease. The surrounding leaves appear healthy but are closely inspected for spread.",
+  "reasoning": "At 1 meter altitude, the drone can capture detailed images of individual leaves to identify early-stage Red Leaf Spot symptoms and assess potential spread within the plant cluster.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg; descend to 1.0m; capture_high_res",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

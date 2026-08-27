@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_02040",
-  "disease_class": "Algal_Leaf_Spot",
+  "disease_class": "Tea_Green_Leafhopper",
   "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Algal Leaf Spot at 1.0 m altitude.",
-  "observation": "Raised orange-red circular spots (3-5mm diameter) on upper leaf surfaces at 1.0m altitude.",
-  "reasoning": "Orange-red raised spots are diagnostic of Cephaleuros virescens (Algal Leaf Spot). Infection appears localised to current terrace level. Monitor for spread to adjacent terraces.",
-  "action_primitives": "hover; capture_high_res(frame_center); ascend to 2.0m; move_forward 1.0m",
+  "instruction": "Hover and inspect the affected leaf closely.",
+  "observation": "A tea leaf exhibits signs of Tea Green Leafhopper damage, with visible spots and discoloration indicating pest infestation.",
+  "reasoning": "At 1 meter altitude, the drone can capture detailed imagery of the leafhopper damage, enabling precise identification and assessment of the pest's impact on the plant.",
+  "action_primitives": "hover; rotate_cw 15deg; move_forward 0.2m",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

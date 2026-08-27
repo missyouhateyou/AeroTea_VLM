@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_00831",
-  "disease_class": "Red_Leaf_Spot",
-  "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Red Leaf Spot at 1.0 m altitude.",
-  "observation": "Reddish-purple irregular spots on mature leaves at 1.0m, concentrated on right side of frame.",
-  "reasoning": "Red-purple pigmentation and irregular lesion boundaries indicate Phyllosticta spp. (Red Leaf Spot). Affected area approximately 10% of canopy. Monitor and apply treatment if spreading.",
-  "action_primitives": "hover; capture_high_res(right_side); rotate_cw 20deg; move_right 0.4m",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plants for signs of Blister Blight.",
+  "observation": "The tea plants exhibit potential symptoms of Blister Blight, including discolored and distorted leaves, visible upon close inspection at this altitude.",
+  "reasoning": "At 5 meters, the drone provides a clear view to identify early-stage Blister Blight symptoms without missing finer details due to excessive distance.",
+  "action_primitives": "hover; move_forward; move_left; move_right; descend to 3.0m; rotate_cw 45deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

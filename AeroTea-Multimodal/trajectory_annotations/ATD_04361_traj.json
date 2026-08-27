@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_04361",
+  "disease_class": "Healthy_Canopy",
+  "altitude_m": 5,
+  "instruction": "Inspect the canopy for signs of disease at a consistent altitude.",
+  "observation": "The canopy appears lush and green with no visible signs of disease or distress. Leaf patterns are uniform, indicating healthy growth.",
+  "reasoning": "At 5 meters, the drone captures a broad view of the canopy. The absence of discoloration or deformities suggests the plants are in good health, warranting continued monitoring at this altitude.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_right; rotate_ccw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

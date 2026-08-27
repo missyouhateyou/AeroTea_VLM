@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03076",
+  "disease_class": "Healthy_Canopy",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the leaf canopy for health indicators.",
+  "observation": "The leaf is vibrant green with no visible signs of disease or damage. The surrounding canopy appears dense and healthy under natural lighting.",
+  "reasoning": "At 1 meter altitude, the high-resolution view confirms the leaf's healthy state without any disease symptoms, aligning with the 'Healthy_Canopy' classification.",
+  "action_primitives": "hover; move_forward 0.5m; rotate_ccw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03994",
+  "disease_class": "Grey_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the affected leaves for disease severity.",
+  "observation": "Leaves exhibit significant grey blight with large white and brown lesions, indicating advanced disease progression.",
+  "reasoning": "At 1 meter altitude, detailed inspection is possible to assess the extent of damage and confirm the presence of grey blight symptoms.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; capture_high_res",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

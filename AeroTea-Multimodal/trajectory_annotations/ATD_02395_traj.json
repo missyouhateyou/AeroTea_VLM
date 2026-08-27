@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_02395",
-  "disease_class": "Grey_Blight",
+  "disease_class": "Tea_Green_Leafhopper",
   "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Grey Blight at 1.0 m altitude.",
-  "observation": "Grey lesions with dark brown margins covering approximately 20% leaf area at 1.0m, spread across mid-terrace.",
-  "reasoning": "Grey lesions with distinct dark borders match Pestalotiopsis spp. (Grey Blight). Moderate-advanced stage. Recommend pruning affected branches and fungicide application.",
-  "action_primitives": "hover; capture_high_res(mid_terrace); move_left 0.5m; move_forward 0.5m",
+  "instruction": "Hover and inspect the affected leaf closely.",
+  "observation": "The leaf exhibits dark spots and signs of pest infestation, likely caused by Tea Green Leafhoppers.",
+  "reasoning": "At 1 meter altitude, the drone can capture detailed imagery of the leaf surface to confirm the presence and extent of the pest damage.",
+  "action_primitives": "hover; rotate_cw 45deg; move_forward 0.2m",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

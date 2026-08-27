@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_00624",
-  "disease_class": "Sooty_Mould",
+  "disease_class": "Blister_Blight",
   "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Sooty Mould at 1.0 m altitude.",
-  "observation": "Black powdery fungal growth on upper leaf surfaces at 1.0m. Growth appears superficial, possibly secondary to insect infestation.",
-  "reasoning": "Black powdery coating matches Capnodium spp. (Sooty Mould), often associated with honeydew-secreting insects. Check adjacent frames for scale insects or aphids.",
-  "action_primitives": "hover; capture_high_res(frame_center); ascend to 3.0m; move_forward 1.0m",
+  "instruction": "Hover and capture detailed images of the leaf surface.",
+  "observation": "The leaf exhibits multiple small, circular lesions with a blister-like appearance, indicative of Blister Blight disease.",
+  "reasoning": "At 1 meter altitude, the high-resolution imagery allows for clear identification of the characteristic lesions associated with Blister Blight, enabling accurate diagnosis.",
+  "action_primitives": "hover; rotate_cw 15deg; move_left 0.2m; rotate_ccw 15deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

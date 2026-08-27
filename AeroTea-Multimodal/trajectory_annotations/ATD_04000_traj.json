@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_04000",
+  "disease_class": "Grey_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Hover and capture high-resolution image of the affected leaf.",
+  "observation": "A close-up view shows a leaf with visible grey blight symptoms, including discolored and necrotic patches on its surface.",
+  "reasoning": "At 1 meter altitude, the drone can capture detailed imagery of the disease symptoms, enabling precise identification and assessment of the grey blight impact on the leaf.",
+  "action_primitives": "hover; capture_high_res",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

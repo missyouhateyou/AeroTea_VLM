@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03609",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Hover and capture high-resolution image of the leaf.",
+  "observation": "The leaf exhibits multiple white and light brown spots, indicative of Blister Blight disease.",
+  "reasoning": "At 1 meter altitude, the detailed texture of the leaf surface is clearly visible, allowing for accurate identification of the disease symptoms.",
+  "action_primitives": "hover; capture_high_res",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

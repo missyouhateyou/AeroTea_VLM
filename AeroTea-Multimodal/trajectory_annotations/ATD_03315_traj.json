@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03315",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plantation at a consistent altitude.",
+  "observation": "Blurred green foliage is visible, indicating the presence of tea plants. The image lacks sharpness, suggesting potential algal leaf spot disease.",
+  "reasoning": "At 5 meters altitude, the drone captures a broad view of the plantation. The blurriness and coloration suggest possible algal leaf spot, requiring closer inspection or higher resolution imaging.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

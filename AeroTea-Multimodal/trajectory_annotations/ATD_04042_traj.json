@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_04042",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plants for signs of Blister Blight.",
+  "observation": "The tea plants exhibit patches of discolored and distorted leaves, indicative of potential Blister Blight infection. The foliage appears uneven in texture and coloration.",
+  "reasoning": "At an altitude of 5 meters, the drone can capture high-resolution images to identify subtle signs of Blister Blight. The observed leaf abnormalities suggest localized disease presence requiring closer monitoring.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_left; descend to 3.0m; hover",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00552",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1,
+  "instruction": "Conduct a detailed inspection of the tea plants for signs of Blister Blight.",
+  "observation": "The canopy is observed in fine detail, with some leaves displaying raised, discolored blisters suggestive of Blister Blight.",
+  "reasoning": "A 1-meter flight height balances canopy coverage with fine detail, ensuring any blister symptoms are captured for accurate diagnosis.",
+  "action_primitives": "hover; move_forward; move_left; move_right; hover; rotate_cw 45deg; ascend",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

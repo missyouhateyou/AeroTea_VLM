@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00298",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the tea plants for signs of Blister Blight at a low altitude.",
+  "observation": "The leaves exhibit small, raised blisters and discoloration, indicative of Blister Blight infection. The foliage appears dense with some damaged areas visible.",
+  "reasoning": "At 1 meter altitude, the high-resolution view allows for detailed inspection of leaf surface abnormalities. This height is optimal for detecting early-stage Blister Blight symptoms on individual leaves.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_left; descend to 1.0m; rotate_ccw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

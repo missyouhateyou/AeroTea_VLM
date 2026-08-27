@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03050",
+  "disease_class": "Healthy_Canopy",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the canopy for signs of disease at a low altitude.",
+  "observation": "The leaf appears vibrant green with no visible spots, discoloration, or damage. The surrounding canopy is dense and uniformly green.",
+  "reasoning": "At 1 meter altitude, the drone can capture detailed imagery of individual leaves and small clusters. The absence of disease symptoms suggests healthy growth, but close inspection is necessary to confirm uniform health across the canopy.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward; land",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

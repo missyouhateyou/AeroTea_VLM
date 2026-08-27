@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_03591",
   "disease_class": "Blister_Blight",
-  "altitude_m": 5.0,
-  "instruction": "Inspect tea canopy for Blister Blight at 5.0 m altitude.",
-  "observation": "Translucent water-soaked blisters on underside of young leaves at 5.0m. Multiple blisters in central frame.",
-  "reasoning": "Water-soaked blisters match Exobasidium vexans (Blister Blight). Active infection detected. Immediate treatment required as disease spreads rapidly under humid conditions.",
-  "action_primitives": "hover; capture_high_res(frame_center); descend to 1.0m; rotate_cw 30deg",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plants for signs of Blister Blight.",
+  "observation": "The tea plants appear to have some discoloration and possible blister-like formations on the leaves, indicative of potential Blister Blight infection.",
+  "reasoning": "At an altitude of 5 meters, the drone can capture detailed images of the foliage to identify early signs of Blister Blight while maintaining a safe distance from the plants.",
+  "action_primitives": "hover; move_forward; move_left; move_right; descend to 3.0m; rotate_cw 45deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

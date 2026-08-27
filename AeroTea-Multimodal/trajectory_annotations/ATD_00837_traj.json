@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00837",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the leaves for Blister Blight at a low altitude.",
+  "observation": "Leaves exhibit signs of Blister Blight with visible white and brown spots, indicating potential fungal infection.",
+  "reasoning": "At 1 meter altitude, the drone can capture detailed images of leaf surfaces to accurately identify Blister Blight symptoms.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

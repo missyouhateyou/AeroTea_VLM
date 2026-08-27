@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03161",
+  "disease_class": "Healthy_Canopy",
+  "altitude_m": 1.0,
+  "instruction": "Hover and inspect the leaf canopy for signs of disease.",
+  "observation": "A single vibrant green tea leaf is in focus, with no visible signs of disease or damage. The surrounding canopy appears lush and healthy.",
+  "reasoning": "At an altitude of 1 meter, the inspection provides a detailed view of individual leaves, confirming the absence of disease symptoms such as discoloration or lesions.",
+  "action_primitives": "hover; rotate_cw 45deg; move_forward 0.5m",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

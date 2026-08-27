@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_00801",
-  "disease_class": "Anthracnose",
-  "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Anthracnose at 1.0 m altitude.",
-  "observation": "Brown necrotic lesions with concentric rings on mature leaves at 1.0m altitude in lower-left region.",
-  "reasoning": "Concentric ring pattern with brown margins matches Colletotrichum camelliae (Anthracnose). Lesion density suggests moderate infestation. Recommend copper-based fungicide treatment.",
-  "action_primitives": "hover; capture_high_res(lower_left); rotate_cw 15deg; move_right 0.3m",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plantation for signs of Blister Blight.",
+  "observation": "The image shows a blurred view of tea plants with potential early-stage symptoms of Blister Blight, requiring closer inspection at this altitude.",
+  "reasoning": "At 5 meters, the drone can capture detailed imagery of the tea leaves to identify subtle signs of Blister Blight while maintaining sufficient coverage of the area.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward; hover",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

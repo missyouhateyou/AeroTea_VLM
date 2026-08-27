@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03533",
+  "disease_class": "Sooty_Mould",
+  "altitude_m": 1,
+  "instruction": "Hover and scan the foliage for signs of Sooty Mold at 5 meters altitude.",
+  "observation": "Close-range inspection reveals a dark, sooty coating on portions of the leaf surface, characteristic of Sooty Mould.",
+  "reasoning": "At 1 meter, the black sooty fungal layer on the leaves is clearly visible, enabling confident Sooty Mould identification.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

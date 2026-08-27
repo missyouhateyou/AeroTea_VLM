@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03479",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 5,
+  "instruction": "Hover and inspect the foliage for signs of Algal Leaf Spot.",
+  "observation": "Blurred green foliage is visible; potential small white spots indicative of Algal Leaf Spot may be present but are not clearly discernible at this altitude.",
+  "reasoning": "At 5 meters, the resolution is insufficient to confirm the presence of Algal Leaf Spot. A lower altitude or closer inspection is needed for accurate diagnosis.",
+  "action_primitives": "hover; rotate_cw 45deg; move_forward; rotate_ccw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

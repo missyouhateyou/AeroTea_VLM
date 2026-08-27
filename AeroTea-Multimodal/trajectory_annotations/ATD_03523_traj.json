@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03523",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 1.0,
+  "instruction": "Hover and inspect the leaves for signs of algal leaf spot.",
+  "observation": "The leaves exhibit greenish-yellow spots, indicative of algal leaf spot disease, with some leaves showing discoloration and damage.",
+  "reasoning": "At a low altitude of 1 meter, the detailed inspection reveals clear symptoms of algal leaf spot, allowing for accurate identification and assessment of the disease's spread.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

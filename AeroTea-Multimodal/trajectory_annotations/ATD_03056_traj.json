@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03056",
+  "disease_class": "Healthy_Canopy",
+  "altitude_m": 1,
+  "instruction": "Conduct a systematic survey of the tea canopy at a consistent altitude.",
+  "observation": "Individual leaves are well resolved and show no signs of disease; the canopy appears healthy.",
+  "reasoning": "Close-range imaging confirms no disease symptoms are present, supporting a healthy classification.",
+  "action_primitives": "hover; move_forward; move_right; rotate_cw 90deg; move_forward; move_left",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00214",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Hover and inspect the leaves for Blister Blight symptoms.",
+  "observation": "Leaves exhibit circular brown lesions with irregular edges, indicative of Blister Blight disease.",
+  "reasoning": "At 1 meter altitude, the detailed inspection allows clear observation of lesion patterns, confirming the presence of Blister Blight.",
+  "action_primitives": "hover; move_forward 0.5m; rotate_cw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

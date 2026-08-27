@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03930",
+  "disease_class": "Healthy_Canopy",
+  "altitude_m": 1.0,
+  "instruction": "Hover and capture high-resolution image of the canopy.",
+  "observation": "The canopy appears lush and green with no visible signs of disease or pest damage. Leaves are vibrant and uniformly distributed.",
+  "reasoning": "At a low altitude of 1 meter, the drone can capture detailed imagery to confirm the healthy state of the canopy, ensuring no subtle signs of disease are missed.",
+  "action_primitives": "hover; capture_high_res",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

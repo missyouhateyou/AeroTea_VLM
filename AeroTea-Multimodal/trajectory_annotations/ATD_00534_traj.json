@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00534",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the leaf for signs of Blister Blight.",
+  "observation": "A close-up view of a leaf shows multiple light-colored spots, indicative of Blister Blight disease.",
+  "reasoning": "At 1 meter altitude, the drone provides a detailed inspection necessary to identify small lesions characteristic of Blister Blight.",
+  "action_primitives": "hover; move_left; rotate_ccw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

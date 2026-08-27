@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00068",
+  "disease_class": "Grey_Blight",
+  "altitude_m": 5,
+  "instruction": "Inspect the tea plantation for signs of Grey Blight at a consistent altitude.",
+  "observation": "Blurred foliage suggests potential presence of Grey Blight; leaves appear discolored and possibly affected by fungal infection.",
+  "reasoning": "At 5 meters, the drone can capture detailed imagery of leaf surfaces to identify early symptoms of Grey Blight while maintaining sufficient coverage of the plantation.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward; rotate_ccw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

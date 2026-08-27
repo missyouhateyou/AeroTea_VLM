@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03852",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 1.0,
+  "instruction": "Hover and inspect the affected tea leaves at close range.",
+  "observation": "The tea leaves exhibit signs of damage with small brown spots, likely caused by Tea Green Leafhoppers, visible under the current altitude.",
+  "reasoning": "At 1 meter altitude, the high-resolution view allows for detailed inspection of the leaf surface to confirm the presence of leafhoppers or their damage symptoms.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

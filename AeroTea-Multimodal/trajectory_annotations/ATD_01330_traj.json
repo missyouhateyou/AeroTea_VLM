@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_01330",
+  "disease_class": "Red_Leaf_Spot",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plantation for signs of Red Leaf Spot disease.",
+  "observation": "Blurred green foliage is visible, indicating the presence of tea plants. The image lacks clarity, suggesting potential disease symptoms such as red leaf spots may be present but not distinctly visible at this altitude.",
+  "reasoning": "At an altitude of 5 meters, the resolution is insufficient to clearly identify specific disease symptoms like Red Leaf Spot. A lower altitude or higher-resolution imaging would be required for accurate detection.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

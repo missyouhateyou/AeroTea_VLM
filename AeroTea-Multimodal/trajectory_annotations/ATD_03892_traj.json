@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_03892",
-  "disease_class": "Sooty_Mould",
+  "disease_class": "Healthy_Canopy",
   "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Sooty Mould at 1.0 m altitude.",
-  "observation": "Black powdery fungal growth on upper leaf surfaces at 1.0m. Growth appears superficial, possibly secondary to insect infestation.",
-  "reasoning": "Black powdery coating matches Capnodium spp. (Sooty Mould), often associated with honeydew-secreting insects. Check adjacent frames for scale insects or aphids.",
-  "action_primitives": "hover; capture_high_res(frame_center); ascend to 3.0m; move_forward 1.0m",
+  "instruction": "Hover and inspect the leaf canopy at a low altitude.",
+  "observation": "The leaf is vibrant green with no visible signs of disease or damage. The surrounding canopy appears dense and healthy under bright sunlight.",
+  "reasoning": "At 1 meter altitude, the drone can capture detailed imagery of the leaf surface and canopy structure, confirming the absence of disease symptoms such as discoloration or lesions.",
+  "action_primitives": "hover; rotate_cw 45deg; move_forward",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

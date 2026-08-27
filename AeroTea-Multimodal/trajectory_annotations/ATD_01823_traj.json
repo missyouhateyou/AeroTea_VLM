@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_01823",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 5,
+  "instruction": "Hover and scan the tea plantation for signs of Tea Green Leafhoppers.",
+  "observation": "Blurred foliage suggests dense tea plant growth; potential presence of small, green insects indicative of Tea Green Leafhopper infestation.",
+  "reasoning": "At 5 meters altitude, the drone captures a broad view of the plantation. The blur indicates close proximity to vegetation, where leafhoppers are likely to be found. Scanning is necessary to identify their distribution.",
+  "action_primitives": "hover; move_forward; move_right; rotate_cw 45deg; move_backward; rotate_ccw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

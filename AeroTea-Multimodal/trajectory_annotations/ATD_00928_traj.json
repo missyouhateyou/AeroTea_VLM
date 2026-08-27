@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00928",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plantation for signs of Blister Blight.",
+  "observation": "The image shows blurred green foliage with potential dark spots indicative of Blister Blight. The leaves appear to have irregular patterns, possibly affected by the disease.",
+  "reasoning": "At an altitude of 5 meters, the drone can capture detailed imagery of the tea leaves. The observed dark spots and irregular patterns suggest the presence of Blister Blight, requiring further analysis at a closer range.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward; descend to 3.0m",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

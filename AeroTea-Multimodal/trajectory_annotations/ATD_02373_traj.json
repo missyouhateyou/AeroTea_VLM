@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_02373",
-  "disease_class": "Healthy_Canopy",
-  "altitude_m": 5.0,
-  "instruction": "Inspect tea canopy for Healthy Canopy at 5.0 m altitude.",
-  "observation": "Uniform green canopy with no visible disease symptoms at 5.0m. Leaf texture and colour within normal parameters.",
-  "reasoning": "No disease indicators detected. Canopy density and colour suggest adequate nutrient levels and irrigation. Continue routine monitoring on next scheduled flight.",
-  "action_primitives": "hover; continue_mission; move_forward 2.0m",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 1.0,
+  "instruction": "Hover and inspect the leaf for signs of Tea Green Leafhopper infestation.",
+  "observation": "The leaf exhibits numerous small dark spots, indicative of potential Tea Green Leafhopper damage or disease presence.",
+  "reasoning": "At 1 meter altitude, the detailed inspection allows for clear observation of the leaf's surface features, which are critical for identifying pest-related damage.",
+  "action_primitives": "hover; move_forward 0.5m; rotate_cw 15deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

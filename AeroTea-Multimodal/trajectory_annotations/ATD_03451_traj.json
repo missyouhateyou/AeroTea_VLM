@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03451",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 1.0,
+  "instruction": "Hover and capture detailed images of the leaf surfaces.",
+  "observation": "The leaves exhibit numerous small, white spots indicative of Algal Leaf Spot, with visible water droplets on the surface.",
+  "reasoning": "At 1 meter altitude, the high-resolution capture allows for detailed inspection of the leaf surface to confirm the presence and extent of Algal Leaf Spot.",
+  "action_primitives": "hover; move_forward; rotate_ccw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

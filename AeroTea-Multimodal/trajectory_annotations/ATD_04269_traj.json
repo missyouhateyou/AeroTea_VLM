@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_04269",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 1.0,
+  "instruction": "Hover and capture detailed imagery of the leaf for analysis.",
+  "observation": "The leaf exhibits multiple small, dark spots indicative of Tea Green Leafhopper damage, with a visible yellowish discoloration around the affected areas.",
+  "reasoning": "At 1 meter altitude, the drone provides high-resolution imagery suitable for identifying small-scale pest damage like that caused by Tea Green Leafhoppers.",
+  "action_primitives": "hover; rotate_cw 15deg; capture_high_res",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

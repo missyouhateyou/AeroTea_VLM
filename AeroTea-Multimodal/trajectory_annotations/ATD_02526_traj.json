@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_02526",
-  "disease_class": "Sooty_Mould",
+  "disease_class": "Tea_Green_Leafhopper",
   "altitude_m": 5.0,
-  "instruction": "Inspect tea canopy for Sooty Mould at 5.0 m altitude.",
-  "observation": "Black powdery fungal growth on upper leaf surfaces at 5.0m. Growth appears superficial, possibly secondary to insect infestation.",
-  "reasoning": "Black powdery coating matches Capnodium spp. (Sooty Mould), often associated with honeydew-secreting insects. Check adjacent frames for scale insects or aphids.",
-  "action_primitives": "hover; capture_high_res(frame_center); ascend to 3.0m; move_forward 1.0m",
+  "instruction": "Hover and scan the tea plantation for signs of Tea Green Leafhoppers.",
+  "observation": "Blurred green foliage is visible; potential presence of Tea Green Leafhoppers indicated by subtle leaf movement and discoloration.",
+  "reasoning": "At 5 meters, the drone can effectively survey the tea plantation canopy for early detection of Tea Green Leafhoppers, which may cause leaf damage.",
+  "action_primitives": "hover; move_forward; move_right; rotate_cw 45deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

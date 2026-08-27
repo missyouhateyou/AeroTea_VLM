@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_01230",
-  "disease_class": "Healthy_Canopy",
+  "disease_class": "Red_Leaf_Spot",
   "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Healthy Canopy at 1.0 m altitude.",
-  "observation": "Uniform green canopy with no visible disease symptoms at 1.0m. Leaf texture and colour within normal parameters.",
-  "reasoning": "No disease indicators detected. Canopy density and colour suggest adequate nutrient levels and irrigation. Continue routine monitoring on next scheduled flight.",
-  "action_primitives": "hover; continue_mission; move_forward 2.0m",
+  "instruction": "Inspect the leaf for signs of Red Leaf Spot at close range.",
+  "observation": "A green leaf exhibits small brownish-red spots, indicative of Red Leaf Spot disease. The leaf margins appear slightly curled.",
+  "reasoning": "At 1 meter altitude, the high-resolution view allows detailed inspection of the leaf surface for characteristic spots of Red Leaf Spot. The proximity ensures accurate identification of disease symptoms.",
+  "action_primitives": "hover; move_forward 0.5m; rotate_cw 15deg; capture_high_res",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

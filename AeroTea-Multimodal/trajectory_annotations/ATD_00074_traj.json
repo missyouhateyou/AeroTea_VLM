@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_00074",
-  "disease_class": "Healthy_Canopy",
-  "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Healthy Canopy at 1.0 m altitude.",
-  "observation": "Uniform green canopy with no visible disease symptoms at 1.0m. Leaf texture and colour within normal parameters.",
-  "reasoning": "No disease indicators detected. Canopy density and colour suggest adequate nutrient levels and irrigation. Continue routine monitoring on next scheduled flight.",
-  "action_primitives": "hover; continue_mission; move_forward 2.0m",
+  "disease_class": "Anthracnose",
+  "altitude_m": 5,
+  "instruction": "Hover and scan the foliage for signs of Anthracnose at 5 meters altitude.",
+  "observation": "Blurred green leaves are visible; potential dark spots or lesions indicative of Anthracnose may be present but not clearly distinguishable at this distance.",
+  "reasoning": "At 5 meters, the drone provides a broad overview of the茶园. While specific disease symptoms like Anthracnose might not be distinctly visible, this altitude allows for initial detection of widespread issues that could require closer inspection.",
+  "action_primitives": "hover; move_forward; move_left; move_right",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

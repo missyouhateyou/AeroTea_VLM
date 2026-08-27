@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00011",
+  "disease_class": "Grey_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the leaf for signs of Grey Blight.",
+  "observation": "The leaf exhibits multiple circular lesions with a greyish-white appearance, indicative of potential Grey Blight infection.",
+  "reasoning": "At an altitude of 1 meter, the detailed inspection reveals clear symptoms of Grey Blight, allowing for accurate identification and assessment of the disease's spread.",
+  "action_primitives": "hover; move_forward 0.5m; rotate_ccw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

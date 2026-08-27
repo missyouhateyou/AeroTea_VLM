@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_01595",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the tea leaves for signs of Green Leafhopper infestation.",
+  "observation": "Several green tea leaves exhibit small brown spots and slight curling, indicative of potential Green Leafhopper damage.",
+  "reasoning": "At 1 meter altitude, the drone can capture detailed images to identify small brown spots and leaf deformities caused by Green Leafhoppers, ensuring accurate detection.",
+  "action_primitives": "hover; move_forward; rotate_ccw 45deg; move_backward; rotate_cw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

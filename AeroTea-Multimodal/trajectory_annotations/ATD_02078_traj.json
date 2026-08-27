@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_02078",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the tea plantation for signs of Tea Green Leafhopper infestation.",
+  "observation": "A close-up view reveals a leaf with visible damage and small dark spots, indicative of Tea Green Leafhopper activity.",
+  "reasoning": "At 1 meter altitude, the drone provides a detailed inspection necessary to identify small pests like Tea Green Leafhoppers, which are not easily detectable from higher altitudes.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

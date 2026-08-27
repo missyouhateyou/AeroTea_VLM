@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_00284",
-  "disease_class": "Tea_Green_Leafhopper",
+  "disease_class": "Blister_Blight",
   "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Tea Green Leafhopper at 1.0 m altitude.",
-  "observation": "Small white stippling spots visible on young tea leaves at 1.0m altitude. Leaf curling detected in upper-right quadrant.",
-  "reasoning": "White stippling pattern and leaf curl match Empoasca vitis (Tea Green Leafhopper) feeding damage. Affected area approximately 15% of visible canopy. Recommend targeted insecticide application within 72 hours.",
-  "action_primitives": "hover; capture_high_res(frame_center); descend to 1.0m; move_forward 0.5m",
+  "instruction": "Inspect the tea leaves for signs of Blister Blight at a low altitude.",
+  "observation": "The tea leaves exhibit small, light-colored spots indicative of Blister Blight. The foliage appears dense and healthy overall, but localized damage is visible.",
+  "reasoning": "At 1 meter altitude, the drone can capture detailed images of the leaf surface to identify the characteristic spots of Blister Blight. This height ensures sufficient resolution for accurate diagnosis while minimizing unnecessary movement.",
+  "action_primitives": "hover; move_forward; rotate_ccw 15deg; move_left; rotate_cw 15deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_04292",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the tea leaves for signs of Tea Green Leafhopper infestation.",
+  "observation": "The tea leaves exhibit multiple small dark spots, indicative of potential Tea Green Leafhopper damage or related disease.",
+  "reasoning": "At an altitude of 1 meter, the high-resolution view allows for detailed inspection of leaf surface damage, which is consistent with symptoms of Tea Green Leafhopper infestation.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg; move_left",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

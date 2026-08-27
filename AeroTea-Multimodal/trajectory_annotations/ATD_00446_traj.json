@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00446",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 5,
+  "instruction": "Inspect the tea plantation for signs of Blister Blight at a consistent altitude.",
+  "observation": "The image shows a blurred view of tea leaves, indicating potential presence of Blister Blight. The foliage appears dense and green, but specific disease symptoms are not clearly visible due to the focus.",
+  "reasoning": "At an altitude of 5 meters, the drone provides a broad overview of the tea plantation. While no distinct Blister Blight symptoms are visible in this particular frame, the high-altitude scan is essential for identifying widespread infection patterns across the area.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_right; hover",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

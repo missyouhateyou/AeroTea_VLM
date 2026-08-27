@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03333",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 5,
+  "instruction": "Hover and capture high-resolution images of the leaf area.",
+  "observation": "Blurred image shows a leaf with potential algal leaf spot; details are indistinct due to focus issues.",
+  "reasoning": "At 5 meters, the drone is at an optimal altitude for identifying widespread disease patterns; however, focus issues require closer inspection.",
+  "action_primitives": "descend to 2.0m; hover; capture_high_res",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

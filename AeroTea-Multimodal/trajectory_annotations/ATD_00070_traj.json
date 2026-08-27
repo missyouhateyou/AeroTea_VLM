@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00070",
+  "disease_class": "Grey_Blight",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plantation for signs of Grey Blight.",
+  "observation": "Blurred foliage suggests potential presence of Grey Blight; further inspection required to confirm disease spread and severity.",
+  "reasoning": "At 5 meters altitude, the image is too blurry to identify specific symptoms. A lower altitude or closer inspection is needed to accurately detect Grey Blight.",
+  "action_primitives": "descend to 3.0m; hover; move_forward; rotate_cw 45deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

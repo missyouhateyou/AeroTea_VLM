@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_03444",
+  "disease_class": "Algal_Leaf_Spot",
+  "altitude_m": 5,
+  "instruction": "Inspect the tea plantation for signs of Algal Leaf Spot at a consistent altitude.",
+  "observation": "Blurred foliage suggests close proximity to plants; potential presence of Algal Leaf Spot indicated by discoloration and spots on leaves.",
+  "reasoning": "At 5 meters, the drone can capture detailed images of leaf surfaces. The blur indicates the need for precise hovering to focus on affected areas for accurate diagnosis.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg; move_left; rotate_ccw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

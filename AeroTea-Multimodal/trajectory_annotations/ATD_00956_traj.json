@@ -2,12 +2,12 @@
   "image_id": "ATD_00956",
   "disease_class": "Blister_Blight",
   "altitude_m": 1.0,
-  "instruction": "Inspect tea canopy for Blister Blight at 1.0 m altitude.",
-  "observation": "Translucent water-soaked blisters on underside of young leaves at 1.0m. Multiple blisters in central frame.",
-  "reasoning": "Water-soaked blisters match Exobasidium vexans (Blister Blight). Active infection detected. Immediate treatment required as disease spreads rapidly under humid conditions.",
-  "action_primitives": "hover; capture_high_res(frame_center); descend to 1.0m; rotate_cw 30deg",
+  "instruction": "Inspect the leaves for Blister Blight at close range.",
+  "observation": "Leaves exhibit small white spots and slight deformations, indicative of Blister Blight infection.",
+  "reasoning": "At 1 meter altitude, detailed inspection reveals disease symptoms clearly; this height allows precise identification of affected areas.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_01932",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 1.0,
+  "instruction": "Hover and inspect the leaf for signs of Tea Green Leafhopper infestation.",
+  "observation": "The leaf exhibits multiple small, circular brown spots and some边缘 damage, indicative of potential Tea Green Leafhopper activity.",
+  "reasoning": "At 1 meter altitude, the detailed inspection allows for clear observation of small pests and their damage patterns on the leaf surface.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

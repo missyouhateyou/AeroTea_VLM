@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_04263",
   "disease_class": "Tea_Green_Leafhopper",
-  "altitude_m": 5.0,
-  "instruction": "Inspect tea canopy for Tea Green Leafhopper at 5.0 m altitude.",
-  "observation": "Small white stippling spots visible on young tea leaves at 5.0m altitude. Leaf curling detected in upper-right quadrant.",
-  "reasoning": "White stippling pattern and leaf curl match Empoasca vitis (Tea Green Leafhopper) feeding damage. Affected area approximately 15% of visible canopy. Recommend targeted insecticide application within 72 hours.",
-  "action_primitives": "hover; capture_high_res(frame_center); descend to 1.0m; move_forward 0.5m",
+  "altitude_m": 5,
+  "instruction": "Conduct a systematic survey of the tea plantation at 5 meters altitude to detect Tea Green Leafhoppers.",
+  "observation": "Blurred vegetation is visible; specific details are indistinct due to focus issues. The presence of potential leafhoppers cannot be confirmed from this image alone.",
+  "reasoning": "At 5 meters, the drone provides a broad overview suitable for identifying widespread pest infestations like Tea Green Leafhoppers. However, the lack of clarity in this image necessitates further detailed inspection or higher-resolution imaging.",
+  "action_primitives": "hover; move_forward; move_right; rotate_cw 45deg; descend to 3.0m",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00264",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the tea plants for signs of Blister Blight at a low altitude.",
+  "observation": "The leaves exhibit small, light-colored spots indicative of Blister Blight. The foliage appears generally healthy but shows localized damage.",
+  "reasoning": "At 1 meter altitude, the drone can capture detailed images of leaf surfaces to identify early-stage Blister Blight symptoms, which are subtle and require close inspection.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg; move_backward; rotate_ccw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

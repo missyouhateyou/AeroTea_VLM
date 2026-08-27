@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00499",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Inspect the leaf for Blister Blight at close range.",
+  "observation": "A single tea leaf exhibits multiple light-colored spots, indicative of Blister Blight infection, with a blurred green background suggesting a natural茶园 environment.",
+  "reasoning": "At 1 meter altitude, the drone can capture detailed imagery of the leaf's surface to confirm the presence and extent of Blister Blight, which is crucial for targeted treatment.",
+  "action_primitives": "hover; move_forward; rotate_cw 15deg",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

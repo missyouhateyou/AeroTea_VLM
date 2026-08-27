@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_00315",
+  "disease_class": "Blister_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Inspect for Blister Blight at low altitude",
+  "observation": "Leaves show signs of Blister Blight with visible white spots and slight discoloration on the surface.",
+  "reasoning": "At 1 meter altitude, detailed inspection is possible to identify small lesions indicative of Blister Blight, ensuring accurate detection.",
+  "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

@@ -1,13 +1,13 @@
 {
   "image_id": "ATD_00035",
-  "disease_class": "Red_Leaf_Spot",
-  "altitude_m": 5.0,
-  "instruction": "Inspect tea canopy for Red Leaf Spot at 5.0 m altitude.",
-  "observation": "Reddish-purple irregular spots on mature leaves at 5.0m, concentrated on right side of frame.",
-  "reasoning": "Red-purple pigmentation and irregular lesion boundaries indicate Phyllosticta spp. (Red Leaf Spot). Affected area approximately 10% of canopy. Monitor and apply treatment if spreading.",
-  "action_primitives": "hover; capture_high_res(right_side); rotate_cw 20deg; move_right 0.4m",
+  "disease_class": "Grey_Blight",
+  "altitude_m": 1.0,
+  "instruction": "Hover and capture detailed imagery of the affected leaf.",
+  "observation": "The leaf exhibits significant grey blight symptoms, including large necrotic patches and circular lesions, indicating advanced disease progression.",
+  "reasoning": "At 1 meter altitude, the high-resolution imaging captures fine details of the disease, enabling precise identification and assessment of the grey blight's severity on the leaf.",
+  "action_primitives": "hover; move_left; rotate_ccw 15deg",
   "metadata": {
-    "annotator": "Gemini-3-Pro (expert model distillation)",
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
     "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
     "action_library": [
       "ascend",

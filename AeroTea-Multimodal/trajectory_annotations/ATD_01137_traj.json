@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_01137",
+  "disease_class": "Red_Leaf_Spot",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plantation for signs of Red Leaf Spot.",
+  "observation": "Blurred green foliage is visible; potential signs of Red Leaf Spot may be present but require closer inspection at lower altitude.",
+  "reasoning": "At 5 meters, the resolution is insufficient to confirm Red Leaf Spot. Descending further will allow for higher-resolution imaging necessary to identify disease symptoms accurately.",
+  "action_primitives": "descend to 2.0m; hover; move_forward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}

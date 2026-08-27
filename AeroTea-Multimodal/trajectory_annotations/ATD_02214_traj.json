@@ -1,0 +1,27 @@
+{
+  "image_id": "ATD_02214",
+  "disease_class": "Tea_Green_Leafhopper",
+  "altitude_m": 5,
+  "instruction": "Conduct a detailed inspection of the tea plantation for signs of Tea Green Leafhopper infestation.",
+  "observation": "Blurred foliage suggests potential presence of pests; specific leaf damage or insect activity not clearly visible at this altitude.",
+  "reasoning": "At 5 meters, the resolution may be insufficient to identify small pests like Tea Green Leafhoppers. Further descent or closer inspection is recommended for accurate detection.",
+  "action_primitives": "descend; hover; move_forward",
+  "metadata": {
+    "annotator": "Gemini 3 Pro expert model distillation pipeline",
+    "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>",
+    "action_library": [
+      "ascend",
+      "descend",
+      "hover",
+      "move_forward",
+      "move_backward",
+      "move_left",
+      "move_right",
+      "rotate_cw",
+      "rotate_ccw",
+      "land",
+      "takeoff",
+      "return_to_launch"
+    ]
+  }
+}
