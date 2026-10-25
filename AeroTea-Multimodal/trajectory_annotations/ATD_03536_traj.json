@@ -1,7 +1,7 @@
 {
   "image_id": "ATD_03536",
   "disease_class": "Sooty_Mould",
-  "altitude_m": 1.0,
+  "altitude_m": 5.0,
   "instruction": "Hover and inspect the leaves for signs of Sooty Mold.",
   "observation": "The leaves exhibit patches of dark, soot-like growth indicative of Sooty Mold infestation.",
   "reasoning": "At 1 meter altitude, the high-resolution view allows detailed inspection of leaf surfaces for early detection of Sooty Mold.",

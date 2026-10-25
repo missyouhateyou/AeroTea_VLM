@@ -1,10 +1,10 @@
 {
   "image_id": "ATD_01737",
-  "disease_class": "Tea_Green_Leafhopper",
+  "disease_class": "Sooty_Mould",
   "altitude_m": 5,
-  "instruction": "Hover and scan the tea plantation for signs of Tea Green Leafhoppers.",
-  "observation": "Blurred green foliage is visible; potential presence of Tea Green Leafhoppers indicated by subtle leaf movement and discoloration.",
-  "reasoning": "At 5 meters, the drone can effectively survey the tea plantation canopy for early detection of Tea Green Leafhoppers, which are typically found on leaves.",
+  "instruction": "Inspect the leaf for signs of Sooty Mould.",
+  "observation": "The frame is soft and out of focus; a dark coating is suggested on the leaf surface but individual patches cannot be resolved.",
+  "reasoning": "From 5 meters the defocused view rules out any confident call; Sooty Mould remains a hypothesis until a sharper frame is captured.",
   "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
   "metadata": {
     "annotator": "Gemini 3 Pro expert model distillation pipeline",

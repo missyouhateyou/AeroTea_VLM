@@ -1,10 +1,10 @@
 {
   "image_id": "ATD_01740",
-  "disease_class": "Tea_Green_Leafhopper",
+  "disease_class": "Sooty_Mould",
   "altitude_m": 1.0,
-  "instruction": "Inspect the tea leaves for green leafhoppers at a low altitude.",
-  "observation": "Several small black spots and signs of damage are visible on the tea leaves, indicating possible green leafhopper infestation.",
-  "reasoning": "At 1 meter altitude, the high-resolution view allows detailed inspection of leaf surface for small pests like green leafhoppers, which are typically found on the undersides or surfaces of leaves.",
+  "instruction": "Hover and scan the tea canopy for patches of Sooty Mould.",
+  "observation": "The leaf carries dark, sooty-looking patches on its upper surface, consistent with Sooty Mould.",
+  "reasoning": "Close-range imagery at 1 meter separates the sooty deposit from ordinary dust, confirming Sooty Mould.",
   "action_primitives": "hover; move_forward; rotate_cw 45deg; move_left; rotate_ccw 45deg",
   "metadata": {
     "annotator": "Gemini 3 Pro expert model distillation pipeline",

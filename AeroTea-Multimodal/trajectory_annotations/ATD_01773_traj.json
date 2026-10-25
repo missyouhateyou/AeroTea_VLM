@@ -1,10 +1,10 @@
 {
   "image_id": "ATD_01773",
-  "disease_class": "Tea_Green_Leafhopper",
+  "disease_class": "Anthracnose",
   "altitude_m": 5,
-  "instruction": "Hover and scan the tea plantation for signs of Tea Green Leafhoppers.",
-  "observation": "Blurred green foliage is visible; no distinct leafhoppers detected at this altitude. The canopy appears dense, suggesting potential hiding spots for pests.",
-  "reasoning": "At 5 meters, the drone is positioned to survey a broad area efficiently. The lack of clear pest detection may indicate they are concealed within the dense canopy, requiring closer inspection or alternative methods.",
+  "instruction": "Inspect the leaf for signs of Anthracnose disease.",
+  "observation": "The frame is soft and out of focus; brown discoloration is suggested on the leaf but lesion margins cannot be resolved.",
+  "reasoning": "From 5 meters the defocused view rules out any confident call; Anthracnose remains a hypothesis until a sharper frame is captured.",
   "action_primitives": "hover; move_forward; rotate_cw 45deg; move_backward",
   "metadata": {
     "annotator": "Gemini 3 Pro expert model distillation pipeline",

@@ -1,10 +1,10 @@
 {
   "image_id": "ATD_01703",
-  "disease_class": "Tea_Green_Leafhopper",
+  "disease_class": "Sooty_Mould",
   "altitude_m": 1.0,
-  "instruction": "Hover and inspect the leaf for signs of Tea Green Leafhopper infestation.",
-  "observation": "The leaf exhibits small dark spots and potential damage indicative of Tea Green Leafhopper activity, with visible insect presence.",
-  "reasoning": "At 1 meter altitude, the detailed inspection allows for clear observation of small pests and their impact on the leaf surface, ensuring accurate identification of the infestation.",
+  "instruction": "Inspect the leaves for the dark powdery coating typical of Sooty Mould.",
+  "observation": "The leaf shows a dull black film in places, indicative of Sooty Mould.",
+  "reasoning": "The 1 meter stand-off resolves the fungal film on the leaf, so the Sooty Mould diagnosis is unambiguous.",
   "action_primitives": "hover; move_forward; rotate_cw 15deg",
   "metadata": {
     "annotator": "Gemini 3 Pro expert model distillation pipeline",

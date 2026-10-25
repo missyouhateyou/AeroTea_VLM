@@ -1,10 +1,10 @@
 {
   "image_id": "ATD_01705",
-  "disease_class": "Tea_Green_Leafhopper",
+  "disease_class": "Sooty_Mould",
   "altitude_m": 1.0,
-  "instruction": "Hover and inspect the leaf closely for signs of Tea Green Leafhopper infestation.",
-  "observation": "The leaf exhibits small dark spots and discoloration, indicative of potential Tea Green Leafhopper damage. The surrounding foliage appears healthy.",
-  "reasoning": "At a low altitude of 1 meter, the drone can capture detailed imagery to identify subtle signs of pest activity. The presence of dark spots suggests localized infestation requiring targeted treatment.",
+  "instruction": "Inspect the upper leaf surfaces for the black sooty growth of Sooty Mould.",
+  "observation": "The leaf shows a dull black film in places, indicative of Sooty Mould.",
+  "reasoning": "Close-range imagery at 1 meter separates the sooty deposit from ordinary dust, confirming Sooty Mould.",
   "action_primitives": "hover; move_forward 0.5m; rotate_ccw 15deg",
   "metadata": {
     "annotator": "Gemini 3 Pro expert model distillation pipeline",

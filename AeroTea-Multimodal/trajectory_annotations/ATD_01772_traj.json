@@ -1,10 +1,10 @@
 {
   "image_id": "ATD_01772",
-  "disease_class": "Tea_Green_Leafhopper",
+  "disease_class": "Anthracnose",
   "altitude_m": 1.0,
-  "instruction": "Inspect the tea leaves for green leafhoppers at a low altitude.",
-  "observation": "The leaf in focus shows multiple small brown spots, likely caused by Tea Green Leafhoppers, with surrounding healthy leaves visible.",
-  "reasoning": "At 1 meter altitude, the drone can capture detailed images of the leaf surface to identify pest damage, which is critical for early detection and treatment.",
+  "instruction": "Inspect the leaf margins for necrotic spots of Anthracnose.",
+  "observation": "Sunken tan lesions with a dark rim are scattered over the leaf surface, typical of Anthracnose.",
+  "reasoning": "At 1 meter altitude, the sunken character of the brown spots is visible, which is diagnostic of Anthracnose on tea.",
   "action_primitives": "hover; move_forward; rotate_ccw 15deg",
   "metadata": {
     "annotator": "Gemini 3 Pro expert model distillation pipeline",

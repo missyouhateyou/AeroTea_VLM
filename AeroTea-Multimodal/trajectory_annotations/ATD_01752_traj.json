@@ -1,10 +1,10 @@
 {
   "image_id": "ATD_01752",
-  "disease_class": "Tea_Green_Leafhopper",
+  "disease_class": "Anthracnose",
   "altitude_m": 1.0,
-  "instruction": "Hover and inspect the affected leaves closely.",
-  "observation": "The leaf shows multiple dark spots indicative of Tea Green Leafhopper damage, with some leaves appearing discolored and unhealthy.",
-  "reasoning": "At 1 meter altitude, the drone can capture detailed images of the leaf damage, allowing for accurate identification of the pest infestation.",
+  "instruction": "Inspect the leaf margins for necrotic spots of Anthracnose.",
+  "observation": "Sunken tan lesions with a dark rim are scattered over the leaf surface, typical of Anthracnose.",
+  "reasoning": "Close-range imagery at 1 meter shows the lesion margins clearly, confirming Anthracnose rather than a physiological scorch.",
   "action_primitives": "hover; rotate_cw 15deg; move_forward 0.5m",
   "metadata": {
     "annotator": "Gemini 3 Pro expert model distillation pipeline",

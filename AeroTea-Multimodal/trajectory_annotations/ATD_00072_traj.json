@@ -1,10 +1,10 @@
 {
   "image_id": "ATD_00072",
-  "disease_class": "Anthracnose",
+  "disease_class": "Sooty_Mould",
   "altitude_m": 1.0,
-  "instruction": "Inspect the leaf for signs of Anthracnose disease.",
-  "observation": "The leaf exhibits dark brown lesions with a slightly sunken appearance, characteristic of Anthracnose infection.",
-  "reasoning": "At 1 meter altitude, the high-resolution view allows detailed inspection of leaf surface symptoms, confirming the presence of Anthracnose.",
+  "instruction": "Inspect the upper leaf surfaces for the black sooty growth of Sooty Mould.",
+  "observation": "A blackish coating covers parts of the leaf, the appearance typically associated with Sooty Mould.",
+  "reasoning": "At 1 meter altitude, the black sooty layer and its spread over the leaf surface are both visible, confirming Sooty Mould.",
   "action_primitives": "hover; move_forward; rotate_cw 15deg",
   "metadata": {
     "annotator": "Gemini 3 Pro expert model distillation pipeline",

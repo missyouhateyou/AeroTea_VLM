@@ -2,14 +2,16 @@
 
 # AeroTea-VLM
 
-### A UAV-Assisted Multimodal Visual Language Model for Intelligent Disease and Pest Management in Terraced Tea Plantations
+### A UAV-Assisted Multimodal Vision-Language Model for Intelligent Disease and Pest Management in Terraced Tea Plantations
 
 **Ziyuan Liu**¹ · **Xue Li**¹\* · **Yunling Zeng**¹ · **Xingzhi Zou**² · **Xuanrong Zhang**¹
 
-¹ *College of Computer Engineering, Guangzhou City University of Technology, Guangzhou, China*<br>
-² *School of Computer Science & Technology, Beijing Jiaotong University, Beijing, China*
+¹ *College of Computer Engineering, Guangzhou City University of Technology, Guangzhou 510800, China*<br>
+² *School of Computer Science & Technology, Beijing Jiaotong University, Beijing 100044, China*
 
-[Paper (under review)](#citation) · [Dataset](#aerotea-multimodal-dataset) · [Results](#main-results) · [License](#license)
+\* Corresponding author: Xue Li
+
+[Paper](#-citation) · [Method](#-method) · [Results](#-results) · [Dataset](#-aerotea-multimodal-dataset) · [License](#-license)
 
 </div>
 
@@ -17,30 +19,33 @@
 
 ## ✨ Highlights
 
-- **"Heavy perception, light control"** paradigm for UAV-based disease inspection: heavy computation on altitude-aware perception, lightweight text-only action planning.
-- **Alt-PE (Altitude-Aware Position Encoding)** injects real-time flight altitude into visual tokenization, enabling **scale-invariant perception** across the 1 m–5 m flight band over terraced tea plantations.
-- **CATA (Cross-Altitude Topological Attention)** modulates self-attention with a depth-derived topological penalty matrix, suppressing **visual aliasing** between repetitive terrace levels.
-- **Embodied Chain-of-Action (CoA)** replaces autoregressive image generation with a structured text `<Observation, Reasoning, Action>` flow mapped to discrete UAV flight primitives: **385 ms end-to-end latency** (−86.5%) with **14.2 GB** peak GPU memory.
-- Built on **Qwen3-VL** with **LoRA** fine-tuning (<1% trainable parameters, single RTX 4090).
-
+- **Alt-PE (Altitude-Aware Position Encoding)** injects the drone's altitude into patch tokenization, so the encoder learns how apparent lesion size relates to physical flight height. This **substantially reduces** scale-induced feature distortion across the 1 m–5 m band.
+- **CATA (Cross-Altitude Topological Attention)** adds a depth-derived topological penalty to self-attention, **attenuating** the visual aliasing caused by repetitive terrace levels.
+- **Embodied Chain-of-Action (CoA)** **avoids** autoregressive image-token generation in favour of a structured text `<Observation, Reasoning, Action>` stream mapped to discrete UAV flight primitives.
+- Built on **Qwen3-VL** with **LoRA** (`r=16`, `α=32`).**88.5%** disease accuracy @1 m, **63.2%** @5 m, **84.2%** reasoning success, **9.2/10** safety score; **86.9%** top-1 on PlantVillage — beating six baselines on every axis.
 
 ## 📄 Abstract
 
-Current vision-language models (VLMs) used in UAV agricultural inspection encounter challenges due to scale distortion at varying flight altitudes and significant latencies from visual action planning. We present **AeroTea-VLM**, which addresses these issues by introducing a unique paradigm of "heavy perception, light control." To ensure scale-invariant perception in 3D terraced environments, we propose **Altitude-Aware Position Encoding (Alt-PE)** and **Cross-Altitude Topological Attention (CATA)**, which integrate real-time altimeter and depth data to mitigate feature aliasing. For drone navigation, our **Embodied Chain-of-Action (CoA)** module eliminates slow autoregressive image generation by directly outputting text commands, reducing end-to-end latency by 86.5% (to 385 ms) while maintaining peak GPU memory usage at 14.2 GB. Evaluation on the newly collected AeroTea-Multimodal RGB-D dataset demonstrates that AeroTea-VLM achieves **88.5% accuracy** in disease identification and an **84.2% success rate** in reasoning tasks, surpassing current baselines.
+Current vision-language models (VLMs) that are used for UAV agricultural inspection encounter significant challenges. These problems come from scale distortion when drones fly at different heights, and also from really long delays that happen during visual action planning. In this paper, we introduce AeroTea-VLM, which fixes these issues by using a special new idea called "heavy perception, light control." To make sure perception stays the same regardless of scale in 3D terraced farm areas, we came up with two new methods: Altitude-Aware Position Encoding (Alt-PE) and Cross-Altitude Topological Attention (CATA). These two methods work together by adding real-time altimeter and depth data, which helps cut down on feature aliasing problems. For how the drone moves around, our Embodied Chain-of-Action (CoA) module gets rid of the slow autoregressive image generation step. Instead, it just outputs text commands directly. This change cuts total end-to-end delay by 86.5% (down to 385 ms), and it also keeps peak GPU memory usage at 14.2 GB. We tested this whole system on a new dataset that we collected ourselves, which we call AeroTea-Multimodal RGB-D. The tests show that AeroTea-VLM gets 88.5% accuracy when identifying plant diseases, and has an 84.2% success rate on reasoning tasks.
 
 ## 🧩 Method
 
-AeroTea-VLM consists of a terrain-aware perception stack and a lightweight control stack:
+<img src="docs/figures/architecture.png" alt="AeroTea-VLM architecture" width="100%">
+
+*Left: multimodal inputs (RGB frame, altimeter reading, depth map, mission instruction). Centre: terrain-aware vision encoder with Alt-PE and CATA. Right: Embodied CoA engine emitting `<Observation, Reasoning, Action>` text, which is mapped to the flight-controller primitive library.*
 
 | Module | Role |
 | --- | --- |
-| **Alt-PE** | Injects the drone's real-time flight altitude *h* into the patch-tokenization phase via sinusoidal position mapping and broadcasting, so the encoder correlates apparent lesion size with physical altitude. |
-| **CATA** | Adds a topological penalty matrix `M_topo(i,j) = −(d_i − d_j)² / τ²` (pooled from the depth map) to the self-attention logits, constraining feature aggregation to the same terrace level. |
-| **Embodied CoA** | Generates a templated `<Observation, Reasoning, Action>` text sequence mapped to a library of 12 discrete UAV action primitives, decoupling semantic reasoning from low-level control. |
+| **Alt-PE** | Maps the continuous altitude *h* into a high-dimensional sinusoidal embedding, then **broadcasts** it over every visual token and applies a learnable scaling factor. The encoder is thereby encouraged to correlate apparent feature size with physical altitude, **reducing — though not eliminating —** altitude-dependent variation in feature scale. |
+| **CATA** | Pools the depth map to patch level and builds a topographic penalty `M_topo(i,j) = −(d_i − d_j)² / τ²`, added to the self-attention logits with temperature *τ*; attention is **biased towards** patches at the same terrace level, **attenuating** cross-altitude aliasing. |
+| **Embodied CoA** | Generates a strict `<Observation, Reasoning, Action>` text sequence, optimised by the standard token-level negative log-likelihood, and maps the action segment to a **12-command** UAV primitive library. The output space stays text-only — no visual subgoals are generated. |
+| **LoRA adaptation** | Low-rank adapters (`r=16`, `α=32`) are inserted **only** into the key/value projections of the vision encoder and the attention layers of the reasoning engine; the backbone stays frozen. |
 
-## 📊 Main Results
+Alt-PE and CATA add **no trainable parameters**: Alt-PE is a broadcasted element-wise addition at patch embedding, CATA is an `O(n²)` element-wise bias on the pre-computed penalty matrix. The dominant cost remains backbone attention, so neither module moves the latency budget.
 
-**Altitude-variant disease identification & action reasoning** (AeroTea-Multimodal test set):
+## 📊 Results
+
+### 1) Disease identification & action reasoning
 
 | Model | Disease Acc. @1 m | Disease Acc. @5 m | Reasoning Success Rate (%) | Safety Score (1–10) |
 | --- | --- | --- | --- | --- |
@@ -52,7 +57,8 @@ AeroTea-VLM consists of a terrain-aware perception stack and a lightweight contr
 | OpenVLA | 65.4 | 38.5 | 76.5 | 8.0 |
 | **AeroTea-VLM (Ours)** | **88.5** | **63.2** | **84.2** | **9.2** |
 
-**Cross-domain classification** (PlantVillage, 80/20 split):
+
+### 2) Cross-domain classification (PlantVillage, 80/20)
 
 | Model | Acc. (%) | Precision (%) | Recall (%) | F1 (%) |
 | --- | --- | --- | --- | --- |
@@ -63,21 +69,6 @@ AeroTea-VLM consists of a terrain-aware perception stack and a lightweight contr
 | OpenVLA | 71.8 | 69.2 | 65.9 | 67.5 |
 | **AeroTea-VLM (Ours)** | **86.9** | **85.7** | **84.9** | **85.3** |
 
-**Ablation study** (contribution of each module):
-
-| Variant | Disease Acc. @1 m | Disease Acc. @5 m | Reasoning Success Rate (%) | Safety Score (1–10) |
-| --- | --- | --- | --- | --- |
-| w/o Alt-PE | 87.1 | 48.4 | 76.5 | 8.8 |
-| w/o CATA | 88.3 | 62.8 | 61.2 | 6.1 |
-| w/o CoA | 88.6 | 63.0 | 38.4 | 5.2 |
-| **AeroTea-VLM (Full)** | **88.5** | **63.2** | **84.2** | **9.2** |
-
-**Computational efficiency** (distributed deployment, RTX 4090):
-
-| Reasoning Paradigm | Peak Server VRAM (GB) | Latency (ms) |
-| --- | --- | --- |
-| Visual CoT (image generation) | 28.5 | 2,850 |
-| **AeroTea-VLM (text CoA, ours)** | **14.2** | **385** |
 
 ## 📦 AeroTea-Multimodal Dataset
 
@@ -85,26 +76,13 @@ A UAV-collected **RGB-D** dataset for disease/pest identification and vision-lan
 
 ### Overview
 
-- **4,420 high-resolution RGB-D image pairs** across **8 disease/condition categories**
-- Collected in the tea gardens of **Liannan Yao Autonomous County** (Guangdong, China) from **October 2024 to October 2025**, covering both spring and autumn harvests (diverse lighting and canopy densities)
-- Platform: **AmovLab F410 quadrotor UAV** with a 1080p RGB-D sensor, flying at **1 m and 5 m above the nearest canopy surface**
-- Motion-blurred and over-/under-exposed frames were discarded during curation
-- Every sample includes: RGB image, depth map, bounding-box annotations, nominal flight altitude, and an Embodied Chain-of-Action trajectory annotation
-
-## Data Split
-
-The dataset is divided using **stratified sampling** (80% / 10% / 10%) to preserve the distribution of both disease categories and flight altitudes across all splits:
-
-| Split | Samples |
-|-------|---------|
-| Train | 3,536 |
-| Val   | 442   |
-| Test  | 442   |
-| **Total** | **4,420** |
+- **4,420 RGB-D image pairs** across **8 disease/condition categories**
+- Collected in the tea gardens of **Liannan Yao Autonomous County** (Qingyuan, Guangdong, China) between **October 2024 and October 2025**, covering both spring and autumn harvests
+- Platform: **AmovLab F410 quadrotor UAV** with a 1080p RGB-D sensor, flying at **1 m and 5 m above the nearest canopy surface**; relative altitude was verified with an **onboard optical-flow ranging module**
+- Motion-blurred and over-/under-exposed frames were discarded during curation; because several conditions occur only occasionally in the region, **additional targeted flights** were conducted over areas where they were known to occur, so that every category received adequate coverage
+- Every sample carries: RGB image, depth map, bounding boxes, absolute altitude, and an Embodied Chain-of-Action trajectory annotation
 
 ### Disease Categories
-
-The dataset covers 8 disease and condition categories representative of real-world terraced tea plantations:
 
 | ID | Class | Description |
 |----|-------|-------------|
@@ -113,10 +91,9 @@ The dataset covers 8 disease and condition categories representative of real-wor
 | 2 | Blister Blight | *Exobasidium vexans* fungal blister disease |
 | 3 | Red Leaf Spot | Fungal red leaf spot disease |
 | 4 | Tea Green Leafhopper | *Empoasca onukii* leafhopper feeding damage |
-| 5 | Healthy Canopy | Healthy tea leaves (*Camellia sinensis*) |
+| 5 | Healthy Canopy | Healthy tea leaves |
 | 6 | Algal Leaf Spot | *Cephaleuros virescens* algal infection |
 | 7 | Sooty Mould | Fungal sooty mould on leaf surface |
-
 
 ### Directory Structure
 
@@ -154,9 +131,14 @@ The dataset covers 8 disease and condition categories representative of real-wor
 **3. `metadata.csv`** — one row per sample with columns:
 `image_id, split, disease_class, class_id, altitude_nominal_m, rgb_filename, depth_filename, num_bboxes`
 
+```csv
+image_id,split,disease_class,class_id,altitude_nominal_m,rgb_filename,depth_filename,num_bboxes
+ATD_01862,test,Anthracnose,1,1,ATD_01862_rgb.jpg,ATD_01862_depth.jpg,1
+```
+
 **4. `splits/*.txt`** — plain lists of sample IDs per split.
 
-**5. Trajectory annotations** (`trajectory_annotations/ATD_xxxxx_traj.json`) — Embodied Chain-of-Action triples for the flight-reasoning task:
+**5. Trajectory annotations** (`trajectory_annotations/ATD_xxxxx_traj.json`) — Embodied Chain-of-Action triples for the flight-reasoning task, distilled with the Gemini 3 Pro expert-model pipeline:
 
 ```json
 {
@@ -164,14 +146,14 @@ The dataset covers 8 disease and condition categories representative of real-wor
   "disease_class": "Grey_Blight",
   "altitude_m": 5,
   "instruction": "Conduct a detailed inspection of the tea plants for signs of Grey Blight.",
-  "observation": "...",
-  "reasoning": "...",
+  "observation": "Blurred image shows dense tea plant foliage; potential early-stage Grey Blight symptoms may be present but require closer inspection.",
+  "reasoning": "At 5 meters altitude, the resolution is sufficient to identify general disease patterns; however, further descent may be needed for precise symptom detection.",
   "action_primitives": "hover; move_forward; descend to 3.0m; rotate_cw 45deg",
-  "metadata": { "annotator": "Gemini 3 Pro expert model distillation pipeline", ... }
+  "metadata": { "annotator": "Gemini 3 Pro expert model distillation pipeline", "format": "Embodied Chain-of-Action: <Observation, Reasoning, Action>" }
 }
 ```
 
-The action primitive library contains 12 commands: `ascend, descend, hover, move_forward, move_backward, move_left, move_right, rotate_cw, rotate_ccw, land, takeoff, return_to_launch`.
+The canonical action primitive library contains 12 commands: `ascend, descend, hover, move_forward, move_backward, move_left, move_right, rotate_cw, rotate_ccw, land, takeoff, return_to_launch`. A small number of trajectories additionally carry the auxiliary commands `capture_high_res` and `inspect_foliage`; parsers should tolerate out-of-library tokens.
 
 ### Quick Start
 
@@ -208,11 +190,19 @@ PlantVillage is **not included in this repository**. Download it from one of the
 | GitHub | https://github.com/spMohanty/PlantVillage-Dataset | Official companion repository |
 | Kaggle mirror | https://www.kaggle.com/datasets/emmarex/plantdisease | Re-packaged from the GitHub source (~340 MB) |
 
+## 📚 Citation
+
+```bibtex
+@article{liu2026aerotea,
+  title   = {AeroTea-VLM: A UAV-Assisted Multimodal Vision-Language Model for
+             Intelligent Disease and Pest Management in Terraced Tea Plantations},
+  author  = {Liu, Ziyuan and Li, Xue and Zeng, Yunling and Zou, Xingzhi and Zhang, Xuanrong},
+  journal = {Manuscript under review},
+  year    = {2026},
+  note    = {Dataset: https://github.com/Deadcoderzzz/AeroTea_VLM}
+}
+```
 
 ## 📜 License
 
 The AeroTea-Multimodal dataset is released under the **CC BY 4.0** license.
-
-## 🙏 Acknowledgments
-
-This work was supported by the Guangdong Provincial Science and Technology Innovation Strategy Special Fund (University Students' Science and Technology Innovation Cultivation Program), Grant No. **pdjh2025bk304**.

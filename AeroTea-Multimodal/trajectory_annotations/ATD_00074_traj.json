@@ -1,10 +1,10 @@
 {
   "image_id": "ATD_00074",
-  "disease_class": "Anthracnose",
+  "disease_class": "Sooty_Mould",
   "altitude_m": 5,
-  "instruction": "Hover and scan the foliage for signs of Anthracnose at 5 meters altitude.",
-  "observation": "Blurred green leaves are visible; potential dark spots or lesions indicative of Anthracnose may be present but not clearly distinguishable at this distance.",
-  "reasoning": "At 5 meters, the drone provides a broad overview of the茶园. While specific disease symptoms like Anthracnose might not be distinctly visible, this altitude allows for initial detection of widespread issues that could require closer inspection.",
+  "instruction": "Hover and inspect the leaves for signs of Sooty Mould.",
+  "observation": "Blurred green foliage fills the frame; a sooty sheen is hinted at on some leaves yet no lesion boundary is discernible.",
+  "reasoning": "At 5 meters altitude with a soft frame, the symptom pattern is only suggestive; a closer, in-focus pass is required to confirm Sooty Mould.",
   "action_primitives": "hover; move_forward; move_left; move_right",
   "metadata": {
     "annotator": "Gemini 3 Pro expert model distillation pipeline",

@@ -1,10 +1,10 @@
 {
   "image_id": "ATD_01770",
-  "disease_class": "Tea_Green_Leafhopper",
+  "disease_class": "Anthracnose",
   "altitude_m": 1.0,
-  "instruction": "Inspect for Tea Green Leafhoppers at low altitude",
-  "observation": "Close-up view reveals green tea leaves with visible small dark spots, likely indicating the presence of Tea Green Leafhoppers.",
-  "reasoning": "At 1 meter altitude, the high-resolution imagery allows detailed inspection of leaf surfaces for small pests like Tea Green Leafhoppers, which are often found on the undersides of leaves.",
+  "instruction": "Conduct a detailed inspection of the foliage for signs of Anthracnose.",
+  "observation": "Discrete brown spots with paler centres cover part of the leaf blade, a common Anthracnose pattern.",
+  "reasoning": "At 1 meter altitude, individual lesions and their dark margins are resolved, so the Anthracnose diagnosis is unambiguous.",
   "action_primitives": "hover; move_forward; rotate_cw 45deg; move_left; rotate_ccw 45deg",
   "metadata": {
     "annotator": "Gemini 3 Pro expert model distillation pipeline",
